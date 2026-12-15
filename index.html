@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tous à Vélo</title>
+<meta name="description" content="Tous à Vélo : des sorties à vélo en petit groupe, à ton rythme. Démo de l’appli.">
+<meta name="theme-color" content="#0d1b2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tous à Vélo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="Tous à Vélo">
+<meta property="og:description" content="Des sorties à vélo en petit groupe, à ton rythme. Teste la démo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f4ef,#0b1724);--card:light-dark(#ffffff,#13253a);--soft:light-dark(#e7eae3,#1a3048);
+--ink:light-dark(#0d1b2a,#eef3ee);--mute:light-dark(#4f5f6f,#a9b8c6);--line:light-dark(#d9ddd5,#24405c);
+--navy:#0d1b2a;--green:light-dark(#0b7a3e,#14C26B);--lime:#14C26B;--sun:#ffc83d;--red:light-dark(#c2362b,#ff8a7a);
+--onGreen:light-dark(#fff,#0d1b2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,44px);font-weight:800;font-style:italic}
+h2{font-size:26px;font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+header{display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-left)) 10px max(16px,env(safe-area-inset-right));padding-top:max(10px,env(safe-area-inset-top));background:var(--navy);color:#f2f4ef}
+header .brand{display:flex;align-items:center;gap:8px;font:italic 800 24px "Barlow Condensed",sans-serif;text-decoration:none;color:inherit}
+header .brand b{color:var(--lime)}
+header svg.logo{width:40px;height:40px;color:#f2f4ef}
+header .sp{flex:1}
+.chip-r{display:flex;align-items:center;gap:6px;background:#1d3650;border:0;border-radius:99px;padding:8px 12px;min-height:40px;color:#f2f4ef;font-weight:600}
+.chip-r i{width:14px;height:14px;border-radius:50%;background:var(--sun);display:inline-block;box-shadow:0 0 0 3px #ffc83d44}
+.avatar{width:40px;height:40px;border-radius:50%;border:0;background:var(--lime);color:var(--navy);font-weight:700;display:grid;place-items:center}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wrap{max-width:860px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left)) 28px max(16px,env(safe-area-inset-right))}
+nav.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;min-height:56px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:600}
+nav.tabs a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a.on{color:var(--green)}
+nav.tabs a.plus span.b{width:46px;height:46px;margin-top:-18px;border-radius:50%;background:var(--green);color:var(--onGreen);display:grid;place-items:center;box-shadow:0 4px 14px #14C26B55}
+nav.tabs a.plus span.b svg{stroke:var(--onGreen)}
+.hero{background:var(--navy);color:#f2f4ef;border-radius:20px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;overflow:hidden;position:relative}
+.hero h1{color:#f2f4ef}
+.hero p{color:#c4d0da;margin-top:6px}
+.hero svg{width:min(170px,32vw);height:auto;color:#f2f4ef}
+.hero .next{grid-column:1/-1;background:#1a3048;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;border:0;text-align:left;color:inherit;width:100%}
+.hero .next .d{font:italic 800 18px "Barlow Condensed";color:var(--lime);white-space:nowrap}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+.filters button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:40px;font-weight:600}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 10px}
+.sec a,.link{color:var(--green);font-weight:600;background:none;border:0;padding:6px 0;text-decoration:none}
+.list{display:grid;gap:10px}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;border:1px solid var(--line)}
+button.card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;text-align:left;width:100%;align-items:center}
+.date{background:var(--soft);border-radius:12px;padding:8px 4px;text-align:center;line-height:1}
+.date b{display:block;font:800 26px "Barlow Condensed"}
+.date small{font-size:13px;color:var(--mute);font-weight:600;text-transform:lowercase}
+.card .t{font-weight:700;font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.meta{color:var(--mute);font-size:14px}
+.tag{font-size:13px;font-weight:600;border-radius:99px;padding:2px 9px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.tag.g{background:var(--green);color:var(--onGreen)}
+.tag.s{background:var(--sun);color:var(--navy)}
+.bar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:9px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:700;background:var(--green);color:var(--onGreen);width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.warn{background:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.empty{text-align:center;padding:30px 16px;color:var(--mute)}
+.empty svg{width:110px;color:var(--ink);margin-bottom:8px;--ray:light-dark(#F5A400,#FFC83D)}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font-size:16px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;min-height:48px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.check{display:flex;gap:10px;align-items:center;font-weight:500}
+.check input{width:24px;height:24px;min-height:0;accent-color:#0b7a3e;flex:none}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seg label{display:block}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 4px;min-height:48px;background:var(--card);font-weight:600;font-size:14px}
+.seg input:checked+span{background:var(--green);border-color:var(--green);color:var(--onGreen)}
+.seg input:focus-visible+span{outline:3px solid var(--lime)}
+.hint{font-size:14px;color:var(--mute);font-weight:400}
+.big{font:800 clamp(40px,10vw,64px) "Barlow Condensed";line-height:1}
+.wallet{background:var(--navy);color:#f2f4ef;border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.wallet .big{color:var(--sun)}
+.wallet .sun{position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#ffc83d 0 45%,#ffc83d00 46%);opacity:.9}
+.wallet .sun::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:5px dashed #ffc83d}
+.wallet p{color:#c4d0da;position:relative}
+.kv{display:grid;gap:0}
+.kv div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.kv div:last-child{border:0}
+.kv b{font-family:"Barlow Condensed";font-size:20px;color:var(--green)}
+.offer{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center}
+.offer .ic{width:52px;height:52px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font:800 22px "Barlow Condensed";color:var(--green)}
+.offer button{border:0;border-radius:12px;padding:10px 12px;min-height:44px;background:var(--sun);color:var(--navy);font-weight:700;white-space:nowrap}
+.offer button:disabled{background:var(--soft);color:var(--mute)}
+.code{font:800 34px "Barlow Condensed";letter-spacing:.06em;background:var(--soft);border-radius:12px;padding:8px 12px;text-align:center;margin:8px 0}
+.steps{display:grid;gap:10px;counter-reset:s}
+.steps div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps div::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--green);color:var(--onGreen);display:grid;place-items:center;font:800 20px "Barlow Condensed"}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.figs .card b{display:block;font:800 36px "Barlow Condensed";color:var(--green);line-height:1.1}
+.figs .card span{color:var(--mute);font-size:14px}
+.goal{margin:12px 0}
+.goal .row span{font-size:14px;color:var(--mute)}
+.faces{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.faces span{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:13px}
+.faces span.cap{background:var(--sun);color:var(--navy)}
+.faces span.free{background:transparent;border:1.5px dashed var(--line)}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.banner{background:var(--sun);color:var(--navy);font-size:14px;padding:6px 16px;text-align:center;font-weight:600}
+.banner button{border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;padding:6px 4px;min-height:32px}
+.scrim{position:fixed;inset:0;background:#0d1b2a99;display:none;align-items:flex-end;justify-content:center;z-index:20}
+.scrim.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92%;overflow-y:auto;border-radius:22px 22px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom))}
+.sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sheet .x{float:right;border:0;background:var(--soft);border-radius:50%;width:40px;height:40px;font-size:22px;line-height:1}
+.info{display:grid;gap:8px;margin:14px 0}
+.info div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px}
+.info dt{color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.typebars div{display:grid;grid-template-columns:110px minmax(0,1fr) 30px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.typebars .bar{margin:0;height:12px}
+.status{display:flex;gap:4px;margin-top:8px}
+.status i{flex:1;height:6px;border-radius:6px;background:var(--soft)}
+.status i.on{background:var(--green)}
+.ok{background:var(--soft);border-radius:14px;padding:14px;font-weight:700;color:var(--green);text-align:center;margin-bottom:10px}
+.capbox{text-align:center;margin:14px 0;background:var(--soft);border:0}
+.faces span.on{background:var(--green);color:var(--onGreen)}
+.seg small{display:block;font-weight:400;font-size:13px;opacity:.85}
+fieldset.q{border:0;padding:0;margin:0}fieldset.q legend{font-weight:700;margin-bottom:8px;font-size:17px}
+.foryou{background:var(--card);border:1.5px dashed var(--green);border-radius:16px;padding:16px;display:grid;gap:10px;margin-top:16px}
+@media(max-width:480px){.seg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:720px){.figs{grid-template-columns:repeat(4,minmax(0,1fr))}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="banner" id="banner" hidden></div>
+<header>
+  <a class="brand" href="#sorties" aria-label="Tous à Vélo, accueil">
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#bike"/></svg>
+    <span>Tous à <b>Vélo</b></span>
+  </a>
+  <span class="sp"></span>
+  <button class="chip-r" id="hdrR" aria-label="Mes Rayons"><i></i><span id="hdrRv">0</span></button>
+  <button class="avatar" id="hdrMe" aria-label="Mon profil">?</button>
+</header>
+<main id="main"><div class="wrap" id="view"><p class="empty">Chargement des sorties…</p></div></main>
+<nav class="tabs" id="tabs">
+  <a href="#sorties" data-v="sorties"><svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-8h6l2 8M10 8l4 8M9 5h3"/></svg>Sorties</a>
+  <a href="#rayons" data-v="rayons"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Rayons</a>
+  <a href="#creer" data-v="creer" class="plus"><span class="b"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Créer</a>
+  <a href="#velos" data-v="velos"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V10l5-4 5 4v10M10 20v-5h4v5"/></svg>Vélos</a>
+  <a href="#impact" data-v="impact"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Impact</a>
+</nav>
+<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" id="sheet"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bike" viewBox="0 0 100 100">
+    <g transform="translate(2 4) scale(0.9)">
+      <path d="M86.5 43.8L89.5 38.6M94.2 51.5L99.4 48.5M97 62L103 62M94.2 72.5L99.4 75.5M86.5 80.2L89.5 85.4" stroke="var(--ray,#FFC83D)" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="24" cy="62" r="16" fill="none" stroke="currentColor" stroke-width="7"/>
+      <circle cx="76" cy="62" r="16" fill="#FFC83D" stroke="currentColor" stroke-width="7"/>
+      <path d="M24 62L46 62L40 36ZM40 38L68 38M46 62L68 38L76 62M68 38L65 27L74 25M33 31H45M40 36V31" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+</svg>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const when=s=>{const [y,m,d]=(s.date||'2000-01-01').split('-').map(Number);const [h,mi]=(s.heure||'00:00').split(':').map(Number);return new Date(y,m-1,d,h,mi)};
+const fDay=new Intl.DateTimeFormat('fr-FR',{weekday:'short'}),fLong=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const hh=s=>{const [h,m]=(s.heure||'').split(':');return h?(+h)+' h'+(m&&m!=='00'?' '+m:''):''};
+const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);
+
+const TYPES={balade:'Balade',velobus:'Vélobus',seniors:'Remise en selle',decouverte:'Découverte'};
+const NIV={10:'Tranquille · 10 km/h',12:'Cool · 12 km/h',15:'Régulier · 15 km/h',18:'Sportif · 18 km/h'};
+const OFFERS=[
+ {id:'cafe',ic:'Ca',nom:'Café de la place',quoi:'Un café offert à l’arrivée',cout:30},
+ {id:'boul',ic:'Bo',nom:'Boulangerie du quartier',quoi:'Une viennoiserie offerte',cout:20},
+ {id:'atel',ic:'At',nom:'Atelier cycles partenaire',quoi:'−10 % sur une révision',cout:80},
+ {id:'bio',ic:'Ép',nom:'Épicerie locale',quoi:'−10 % sur un panier',cout:50},
+];
+const GAIN={sortie:10,cap:20,don:30};
+const DON_ST=['Proposé','Collecté','Réparé','Remis en selle'];
+
+let db=null,usr=null,me=null,mode='wait',canEdit=false,profLoaded=false;
+const S={sorties:[],ins:[],dons:[],dem:[],pres:[],att:[],prof:null};
+let skipOnb=false;
+let names={},filter='tout',showPast=false,openSheet=null;
+
+/* ---------- stockage : base partagée, ou navigateur en secours ---------- */
+const LK='tav-local-v1';
+let mem=null;
+const lr=()=>{if(mem)return mem;try{return JSON.parse(localStorage.getItem(LK))||{}}catch{return mem={}}};
+const lw=o=>{try{localStorage.setItem(LK,JSON.stringify(o))}catch{mem=o}};
+const lsubs={};
+const lList=c=>{const o=lr();return Object.keys(o).filter(k=>k.startsWith(c+'/')&&!k.slice(c.length+1).includes('/')).map(k=>({id:k.slice(c.length+1),...o[k]}))};
+const lFire=p=>{const c=p.split('/').slice(0,-1).join('/');lsubs[c]?.(lList(c));lsubs['doc:'+p]?.(lr()[p]||null)};
+const api={
+  watch(c,cb){
+    if(db){db.collection(c).onSnapshot(s=>cb(s.docs.map(d=>({...d.data(),id:d.id}))),()=>toast('Synchronisation interrompue'));}
+    else{lsubs[c]=cb;cb(lList(c));}
+  },
+  watchDoc(p,cb){
+    if(db){db.doc(p).onSnapshot(s=>cb(s.exists?s.data():null),()=>{});}
+    else{lsubs['doc:'+p]=cb;cb(lr()[p]||null);}
+  },
+  async set(p,data){if(db)return db.doc(p).set(data);const o=lr();o[p]=data;lw(o);lFire(p)},
+  async del(p){if(db)return db.doc(p).delete();const o=lr();delete o[p];lw(o);lFire(p)}
+};
+const profPath=()=>'data/users/'+me+'/profil';
+
+/* ---------- calculs ---------- */
+const now=()=>new Date();
+const insOf=sid=>S.ins.filter(i=>i.s===sid);
+const isIn=sid=>S.ins.some(i=>i.s===sid&&i.u===me);
+const past=s=>when(s)<now();
+const presOf=sid=>S.pres.filter(p=>p.s===sid);
+const isPres=sid=>S.pres.some(p=>p.s===sid&&p.u===me);
+const attOf=sid=>S.att.filter(a=>a.s===sid).sort((a,b)=>(a.at||0)-(b.at||0));
+const attPos=sid=>attOf(sid).findIndex(a=>a.u===me)+1;
+const codeOf=s=>s.code||String(1000+[...String(s.id)].reduce((a,c)=>(a*31+c.charCodeAt(0))%9000,7));
+const checkOpen=s=>{if(mode==='local')return true;const t=when(s)-now();return t<=30*60e3&&t>=-3*3600e3};
+function score(s,p){let k=0;const d=when(s),h=d.getHours(),we=[0,6].includes(d.getDay());
+  if((p.types||[]).includes(s.type))k+=2;
+  if(+s.vit<=(+p.niv||12)+1)k+=2;
+  if((p.dispo||[]).includes(we?'we':h<12?'matin':h<17?'aprem':'soir'))k+=1;
+  if(insOf(s.id).length<(s.max||10))k+=1;
+  return k}
+function myPoints(){
+  const roul=S.pres.filter(p=>p.u===me&&S.sorties.some(x=>x.id===p.s)).length;
+  let cap=0,avenir=0;
+  for(const s of S.sorties){
+    if(s.by===me){if(past(s))cap++;else avenir+=GAIN.cap}
+    if(!past(s)&&isIn(s.id)&&!isPres(s.id))avenir+=GAIN.sortie;
+  }
+  const dons=S.dons.filter(d=>d.u===me).length;
+  const dep=(S.prof?.bons||[]).reduce((a,b)=>a+(b.cout||0),0);
+  const total=roul*GAIN.sortie+cap*GAIN.cap+dons*GAIN.don;
+  return {roul,cap,dons,dep,total,solde:total-dep,avenir};
+}
+const nm=id=>names[id]||(id===me&&S.prof&&S.prof.prenom)||'';
+const initials=id=>{const n=nm(id);if(!n)return id===me?'Moi':'·';return n.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()};
+async function resolveNames(){
+  if(!usr?.profiles)return;
+  const ids=[...new Set([...S.ins.map(i=>i.u),...S.sorties.map(s=>s.by),me].filter(Boolean))].filter(i=>!(i in names));
+  if(!ids.length)return;
+  try{const ps=await usr.profiles(ids);let ch=false;for(const i of ids){const n=ps?.[i]?.name||'';if(n){names[i]=n;ch=true}else names[i]=''}if(ch)refresh()}catch{}
+}
+
+/* ---------- rendu ---------- */
+const view=$('#view');
+const route=()=>{const h=location.hash.slice(1);return ['sorties','rayons','creer','velos','impact','profil'].includes(h)?h:'sorties'};
+function tabs(){const r=route();for(const a of document.querySelectorAll('#tabs a'))a.classList.toggle('on',a.dataset.v===r)}
+function header(){
+  const p=myPoints();$('#hdrRv').textContent=p.solde;
+  const n=nm(me);$('#hdrMe').textContent=n?initials(me):'Moi';
+}
+const LIVE=['sorties','rayons','velos','impact'];
+function render(){tabs();header();const r=route();V[r]();$('#main').scrollTop=0}
+function refresh(){header();if(LIVE.includes(route()))V[route()]();if(openSheet==='sortie'&&!document.activeElement?.closest?.('#fCheck'))sheetSortie(curSortie)}
+
+function sortieCard(s){
+  const n=insOf(s.id).length,max=s.max||10,d=when(s);
+  const st=isIn(s.id)?'<span class="tag g">Inscrit</span>':(n>=max?'<span class="tag">Complet</span>':'');
+  return `<button class="card" data-s="${esc(s.id)}">
+    <div class="date"><small>${esc(fDay.format(d).replace('.',''))}</small><b>${d.getDate()}</b><small>${esc(hh(s))}</small></div>
+    <div><div class="t">${esc(s.titre)} ${st} ${s.ex?'<span class="tag s">Exemple</span>':''}</div>
+    <div class="meta">${esc(TYPES[s.type]||'Sortie')} · ${esc(s.km)} km · ${esc(s.vit)} km/h · départ ${esc(s.lieu)}</div>
+    <div class="row meta"><div class="bar" style="flex:1"><i style="width:${Math.min(100,n/max*100)}%"></i></div><span>${n}/${max}</span></div></div>
+  </button>`;
+}
+function forYou(up){
+  if(showPast||filter!=='tout'||!profLoaded)return '';
+  const p=S.prof||{};
+  if(!p.onb)return `<div class="foryou"><b>Trouve tes sorties en 3 questions</b><span class="meta">Ton allure, tes dispos, tes envies : on te montre celles qui te vont.</span><button class="btn" id="openOnb">C’est parti</button></div>`;
+  const reco=up.filter(s=>!isIn(s.id)&&s.by!==me).map(s=>[s,score(s,p)]).filter(x=>x[1]>=3).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+  return `<div class="sec"><h2>Choisies pour toi</h2><button class="link" id="openOnb">Mes préférences</button></div>`+
+    (reco.length?`<div class="list">${reco.map(sortieCard).join('')}</div>`:`<div class="card meta">Rien qui colle pile pour l’instant. Crée la tienne, ou regarde toutes les sorties ci-dessous.</div>`);
+}
+const V={
+sorties(){
+  const all=[...S.sorties].sort((a,b)=>when(a)-when(b));
+  const up=all.filter(s=>!past(s));
+  const next=up.find(s=>isIn(s.id)||s.by===me);
+  let list=(showPast?all.filter(past).reverse():up);
+  if(filter==='moi')list=list.filter(s=>isIn(s.id)||s.by===me);
+  else if(filter!=='tout')list=list.filter(s=>s.type===filter);
+  const fl=[['tout','Toutes'],['moi','Mes sorties'],...Object.entries(TYPES)];
+  view.innerHTML=`
+  <section class="hero">
+    <div><h1>${nm(me)?'Bonjour '+esc(nm(me).split(' ')[0])+' !':'Sorties près de toi'}</h1><p>En petit groupe, à ton rythme. Un capitaine ferme la marche : personne n’est lâché.</p></div>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bike"/></svg>
+    ${next?`<button class="next" data-s="${esc(next.id)}"><span class="d">${esc(fDay.format(when(next)))} ${esc(hh(next))}</span><span><b>Ta prochaine sortie</b><br><span style="color:#c4d0da">${esc(next.titre)} · ${esc(next.lieu)}</span></span></button>`
+      :`<a class="next" href="#creer" style="text-decoration:none"><span class="d">+</span><span><b>Pas encore inscrit ?</b><br><span style="color:#c4d0da">Choisis une sortie ci-dessous, ou crée la tienne.</span></span></a>`}
+  </section>
+  ${forYou(up)}
+  <div class="filters" role="toolbar" aria-label="Filtrer">${fl.map(([k,l])=>`<button data-f="${k}" class="${filter===k?'on':''}">${l}</button>`).join('')}</div>
+  <div class="sec"><h2>${showPast?'Sorties passées':'À venir'}</h2><button class="link" id="tglPast">${showPast?'Voir à venir':'Voir passées'}</button></div>
+  <div class="list">${list.length?list.map(sortieCard).join(''):`<div class="empty card"><svg viewBox="0 0 100 100"><use href="#bike"/></svg><p><b>Aucune sortie ${showPast?'passée':'prévue'} ici.</b></p><p>Lance la première : il suffit d’un parcours et d’une heure.</p><p style="margin-top:12px"><a class="btn" href="#creer" style="display:inline-block;width:auto;text-decoration:none">Créer une sortie</a></p></div>`}</div>
+  <p class="note">Groupes de 6 à 12 · dès 10 km/h · vélo prêté si besoin.</p>`;
+},
+creer(){
+  const t=todayStr();
+  view.innerHTML=`
+  <h1>Créer une sortie</h1>
+  <p class="meta" style="margin:6px 0 18px">Tu deviens capitaine : tu accueilles le groupe et tu fermes la marche. +${GAIN.cap} Rayons après la sortie.</p>
+  <form id="fCreer" class="card">
+    <label>Nom de la sortie<input id="c-titre" required maxlength="60" placeholder="Balade des quais"></label>
+    <label>Type<select id="c-type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
+    <div class="two"><label>Date<input id="c-date" type="date" required min="${t}" value="${t}"></label><label>Heure<input id="c-heure" type="time" required value="10:00"></label></div>
+    <label>Point de départ<input id="c-lieu" required maxlength="80" placeholder="Miroir d’eau"></label>
+    <div class="two"><label>Distance (km)<input id="c-km" type="number" min="2" max="120" value="15" required inputmode="numeric"></label><label>Places (6 à 12)<input id="c-max" type="number" min="6" max="12" value="10" required inputmode="numeric"></label></div>
+    <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;margin-bottom:6px">Allure</legend>
+      <div class="seg">${[10,12,15,18].map((v,i)=>`<label><input type="radio" name="vit" value="${v}" ${v===12?'checked':''}><span>${v} km/h</span></label>`).join('')}</div></fieldset>
+    <label>Le mot du capitaine <span class="hint">(parcours, pause café, matériel…)</span><textarea id="c-desc" maxlength="400" placeholder="On longe les quais jusqu’au pont de pierre, pause café à mi-parcours."></textarea></label>
+    <label class="check"><input type="checkbox" id="c-pret"> Un vélo peut être prêté aux débutants</label>
+    <button class="btn" type="submit">Publier la sortie</button>
+    <p class="hint" id="c-err" role="alert"></p>
+  </form>`;
+},
+rayons(){
+  const p=myPoints(),bons=(S.prof?.bons||[]).slice().reverse();
+  const act=bons.filter(b=>!b.ok),used=bons.filter(b=>b.ok);
+  view.innerHTML=`
+  <section class="wallet"><div class="sun"></div>
+    <p>Mes Rayons</p><div class="big">${p.solde}</div>
+    <p>${p.avenir?`+${p.avenir} à gagner avec tes prochaines sorties`:'Ils se gagnent en roulant ensemble, pas en roulant vite.'}</p>
+  </section>
+  <div class="cols">
+  <div>
+    <div class="sec"><h2>Comment je gagne</h2></div>
+    <div class="card kv">
+      <div><span>Présences validées au départ · ${p.roul} × ${GAIN.sortie}</span><b>${p.roul*GAIN.sortie}</b></div>
+      <div><span>Sorties menées en capitaine · ${p.cap} × ${GAIN.cap}</span><b>${p.cap*GAIN.cap}</b></div>
+      <div><span>Vélos donnés · ${p.dons} × ${GAIN.don}</span><b>${p.dons*GAIN.don}</b></div>
+      <div><span>Dépensés chez les commerçants</span><b style="color:var(--mute)">${p.dep?'−'+p.dep:0}</b></div>
+    </div>
+    ${act.length?`<div class="sec"><h2>Mes bons actifs</h2></div><div class="list">${act.map(b=>`<div class="card"><div class="row"><b>${esc(b.nom)}</b><span class="tag s">${esc(b.cout)} Rayons</span></div><div class="meta">${esc(b.quoi)}</div><div class="code">${esc(b.code)}</div><p class="hint">Montre ce code au commerçant : il valide d’un clic.</p><button class="btn dark" style="margin-top:10px" data-val="${esc(b.code)}">Validé par le commerçant</button></div>`).join('')}</div>`:''}
+  </div>
+  <div>
+    <div class="sec"><h2>Avantages près de toi</h2></div>
+    <div class="list">${OFFERS.map(o=>`<div class="card offer"><div class="ic">${o.ic}</div><div><b>${o.quoi}</b><div class="meta">${o.nom}</div></div><button data-o="${o.id}" ${p.solde<o.cout?'disabled':''}>${o.cout} Rayons</button></div>`).join('')}</div>
+    <p class="note">Commerces donnés en exemple. Les avantages sont offerts par les commerçants partenaires.</p>
+    ${used.length?`<div class="sec"><h3>Déjà utilisés</h3></div><div class="card kv">${used.map(b=>`<div><span>${esc(b.quoi)} · ${esc(b.nom)}</span><span class="meta">${esc(b.code)}</span></div>`).join('')}</div>`:''}
+  </div></div>`;
+},
+velos(){
+  const remis=S.dons.filter(d=>(d.st||0)>=3).length,tot=S.dons.length,mine=S.dons.filter(d=>d.u===me);
+  const list=canEdit?S.dons:mine;
+  view.innerHTML=`
+  <h1>Pas de vélo ? On en réveille un</h1>
+  <p class="meta" style="margin:8px 0 16px">1 vélo sur 4 ne roule pas en France : environ 9 millions dorment au garage.</p>
+  <div class="card"><div class="row"><b>Vélos collectés</b><span class="cond" style="font-size:28px;font-weight:800;color:var(--green)">${remis} <span style="font-size:18px;color:var(--mute)">/ 30</span></span></div>
+    <div class="bar"><i style="width:${Math.min(100,remis/30*100)}%"></i></div><p class="note">Objectif année 1 · ${tot} vélo${tot>1?'s':''} proposé${tot>1?'s':''} au total</p></div>
+  <div class="two" style="margin-top:12px"><button class="btn" id="bDon">Donner un vélo</button><button class="btn ghost" id="bDem">Emprunter un vélo</button></div>
+  <div class="sec"><h2>Comment ça marche</h2></div>
+  <div class="steps card">
+    <div><span><b>Collecter</b><br><span class="meta">Tu déposes le vélo pendant une sortie ou chez un commerçant partenaire. +${GAIN.don} Rayons.</span></span></div>
+    <div><span><b>Réparer</b><br><span class="meta">Un atelier solidaire le remet en état (par exemple Etu’Récup ou Récup’R).</span></span></div>
+    <div><span><b>Rouler</b><br><span class="meta">Prêté pour une première sortie, puis vendu à petit prix, ou offert aux petits budgets par le CCAS ou un sponsor.</span></span></div>
+  </div>
+  <div class="sec"><h2>${canEdit?'Tous les dons':'Mes dons'}</h2></div>
+  <div class="list">${list.length?list.slice().sort((a,b)=>(b.at||0)-(a.at||0)).map(d=>`<div class="card"><div class="row"><b>${esc(d.genre)} · ${esc(d.etat)}</b><span class="tag ${(d.st||0)>=3?'g':''}">${DON_ST[d.st||0]}</span></div><div class="meta">${esc(d.quartier)} · ${esc(d.depot)}</div><div class="status">${DON_ST.map((_,i)=>`<i class="${i<=(d.st||0)?'on':''}"></i>`).join('')}</div>${canEdit&&(d.st||0)<3?`<button class="link" data-adv="${esc(d.id)}">Passer à « ${DON_ST[(d.st||0)+1]} »</button>`:''}</div>`).join(''):'<div class="card empty">Ton vélo oublié peut rouler à nouveau. Propose-le en un clic.</div>'}</div>
+  ${canEdit&&S.dem.length?`<div class="sec"><h2>Demandes de prêt</h2></div><div class="list">${S.dem.map(d=>`<div class="card"><b>${esc(d.taille)} · ${esc(d.quartier)}</b><div class="meta">Pour la sortie : ${esc(d.sortie||'à définir')}</div></div>`).join('')}</div>`:''}`;
+},
+impact(){
+  const ps=S.sorties.filter(past);
+  const parts=S.pres.length;
+  const km=S.pres.reduce((a,x)=>{const t=S.sorties.find(y=>y.id===x.s);return a+(t?(+t.km||0):0)},0);
+  const users=new Set(S.pres.map(i=>i.u)).size;
+  const remis=S.dons.filter(d=>(d.st||0)>=3).length;
+  const co2=Math.round(km*0.2);
+  const byT=Object.keys(TYPES).map(k=>[TYPES[k],S.sorties.filter(s=>s.type===k).length]);
+  const mx=Math.max(1,...byT.map(b=>b[1]));
+  const goals=[['Participants actifs',users,250],['Vélos collectés',remis,30],['Sorties organisées',S.sorties.length,150]];
+  view.innerHTML=`
+  <h1>${km?`${km.toLocaleString('fr-FR')} km roulés ensemble`:'Le bilan se remplit à chaque sortie'}</h1>
+  <p class="meta" style="margin:8px 0 16px">Le bilan que nous remettons aux communes, aux CCAS et aux employeurs partenaires.</p>
+  <div class="figs">
+    <div class="card"><b>${S.sorties.length}</b><span>sorties organisées</span></div>
+    <div class="card"><b>${parts}</b><span>présences validées au départ</span></div>
+    <div class="card"><b>${users}</b><span>cyclistes actifs, venus au moins une fois</span></div>
+    <div class="card"><b>${co2.toLocaleString('fr-FR')} kg</b><span>CO₂ évité, environ</span></div>
+  </div>
+  <p class="note">CO₂ : environ 0,2 kg par km, si chaque km à vélo remplace un trajet en voiture (ordre de grandeur Ademe).</p>
+  <div class="cols">
+  <div><div class="sec"><h2>Objectifs année 1</h2></div><div class="card">${goals.map(([l,v,g])=>`<div class="goal"><div class="row"><b>${l}</b><span>${v.toLocaleString('fr-FR')} / ${g.toLocaleString('fr-FR')}</span></div><div class="bar"><i style="width:${Math.min(100,v/g*100)}%"></i></div></div>`).join('')}</div></div>
+  <div><div class="sec"><h2>Sorties par type</h2></div><div class="card typebars">${byT.map(([l,v])=>`<div><span>${l}</span><div class="bar"><i style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`).join('')}</div></div>
+  </div>
+  <button class="btn dark" id="bCopy" style="margin-top:16px">Copier le bilan</button>`;
+  view.dataset.bilan=`Bilan Tous à Vélo au ${new Date().toLocaleDateString('fr-FR')}\n- ${S.sorties.length} sorties organisées\n- ${parts} participations\n- ${users} cyclistes inscrits\n- ${km} km roulés ensemble, environ ${co2} kg de CO2 évités\n- ${remis} vélos réveillés`;
+},
+profil(){
+  const p=S.prof||{},n=nm(me),pt=myPoints();
+  view.innerHTML=`
+  <h1>${n?esc(n):'Mon profil'}</h1>
+  <p class="meta" style="margin:6px 0 12px">${p.quartier?esc(p.quartier)+' · ':''}${pt.roul} sortie${pt.roul>1?'s':''} roulée${pt.roul>1?'s':''} · ${pt.cap} en capitaine · ${pt.solde} Rayons</p>
+  ${(()=>{const capOk=p.cap&&p.c1&&p.c2&&p.c3;const lv=capOk||pt.cap>0?'Capitaine':pt.roul>=5?'Habitué·e':'Découverte';const nxt=lv==='Découverte'?['Habitué·e',5]:lv==='Habitué·e'?['Capitaine',null]:null;return `<div class="card" style="margin-bottom:14px"><b>Niveau : ${lv}</b><p class="meta" style="margin-top:2px">Découverte → Habitué·e → Capitaine</p>${nxt&&nxt[1]?`<div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,pt.roul/nxt[1]*100)}%"></i></div><p class="hint" style="margin-top:6px">Encore ${Math.max(0,nxt[1]-pt.roul)} sortie${nxt[1]-pt.roul>1?'s':''} pour devenir ${nxt[0]} et débloquer les sorties à la journée.</p>`:nxt?'<p class="hint" style="margin-top:6px">Prochaine étape : coche « devenir capitaine » et la charte ci-dessous.</p>':'<p class="hint" style="margin-top:6px">Merci capitaine ! Tu fais rouler ton quartier.</p>'}</div>`})()}
+  <form id="fProf" class="card">
+    <label>Mon prénom<input id="p-pre" maxlength="30" value="${esc(p.prenom||'')}" placeholder="Léa"></label>
+    <label>Mon quartier<input id="p-q" maxlength="50" value="${esc(p.quartier||'')}" placeholder="Chartrons, Bastide, Talence…"></label>
+    <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;margin-bottom:6px">Mon allure</legend>
+      <div class="seg">${[10,12,15,18].map(v=>`<label><input type="radio" name="pniv" value="${v}" ${(+p.niv||12)===v?'checked':''}><span>${v} km/h</span></label>`).join('')}</div></fieldset>
+    <label class="check"><input type="checkbox" id="p-cap" ${p.cap?'checked':''}> Je veux devenir capitaine bénévole</label>
+    <div id="p-charte" class="card" style="background:var(--soft);border:0;${p.cap?'':'display:none'}">
+      <b>La charte du capitaine</b>
+      <label class="check"><input type="checkbox" id="p-c1" ${p.c1?'checked':''}> Je ferme la marche : personne n’est lâché</label>
+      <label class="check"><input type="checkbox" id="p-c2" ${p.c2?'checked':''}> Je repère le parcours avant la sortie</label>
+      <label class="check"><input type="checkbox" id="p-c3" ${p.c3?'checked':''}> J’ai un gilet visible et une trousse de réparation</label>
+    </div>
+    <button class="btn" type="submit">Enregistrer</button>
+  </form>
+  <p class="note">${mode==='db'?'Ton profil est privé : seuls toi et l’appli le voient. Les sorties et inscriptions sont partagées avec tous les participants.':'Mode démo : tes données restent sur ce téléphone.'}</p>`;
+}
+};
+
+/* ---------- feuilles ---------- */
+let curSortie=null;
+function showSheet(kind,html){openSheet=kind;$('#sheet').innerHTML='<div class="grab"></div><button class="x" data-close aria-label="Fermer">×</button>'+html;$('#scrim').classList.add('on');}
+function closeSheet(){if(openSheet==='onb')skipOnb=true;openSheet=null;curSortie=null;$('#scrim').classList.remove('on')}
+function sheetSortie(id){
+  const s=S.sorties.find(x=>x.id===id);if(!s){closeSheet();return}
+  curSortie=id;
+  const ins=insOf(id),max=s.max||10,n=ins.length,inn=isIn(id),ps=past(s);
+  const capName=s.by?(s.by===me?'Toi':(nm(s.by)||'Un capitaine bénévole')):'Capitaine à confirmer';
+  const faces=ins.map(i=>`<span class="${S.pres.some(p=>p.s===id&&p.u===i.u)?'on':''}" title="${esc(nm(i.u)||'Participant')}">${esc(initials(i.u))}</span>`).join('')+Array.from({length:Math.max(0,max-n)},()=>'<span class="free"></span>').join('');
+  const pres=presOf(id),ip=isPres(id),pos=attPos(id),na=attOf(id).length,capt=s.by===me;
+  const leaveBtn=`<button class="btn ghost" style="margin-top:10px" data-leave="${esc(id)}">J’ai un empêchement</button>`;
+  let act;
+  if(ip)act=`<div class="ok">Présence validée · +${GAIN.sortie} Rayons. Bonne sortie !</div>`;
+  else if(inn&&checkOpen(s))act=`<form id="fCheck" data-sid="${esc(id)}"><label>Code annoncé par le capitaine<input id="k-code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" required></label><button class="btn" type="submit">Je suis là · +${GAIN.sortie} Rayons</button><p class="hint" id="k-err" role="alert">${mode==='local'?'En démo, le code est '+esc(codeOf(s))+'.':''}</p></form>${ps?'':leaveBtn}`;
+  else if(ps)act=`<button class="btn" disabled>Sortie passée</button>`;
+  else if(inn)act=`<p class="hint" style="text-align:center;margin-bottom:6px">Le jour J, tape le code du capitaine pour valider ta présence.</p>${leaveBtn}`;
+  else if(pos)act=`<div class="ok">Tu es n°${pos} sur la liste d’attente. On t’inscrit dès qu’une place se libère.</div><button class="btn ghost" data-unwait="${esc(id)}">Quitter la liste d’attente</button>`;
+  else if(n>=max)act=`<button class="btn dark" data-wait="${esc(id)}">Rejoindre la liste d’attente${na?' · '+na+' avant toi':''}</button>`;
+  else act=`<button class="btn" data-join="${esc(id)}">Je m’inscris · +${GAIN.sortie} Rayons</button>`;
+  const capBox=capt&&!ps?`<div class="card capbox"><b>Ton code de départ, à annoncer au groupe</b><div class="code">${esc(codeOf(s))}</div><p class="hint">${pres.length} présent${pres.length>1?'s':''} sur ${n} inscrit${n>1?'s':''}</p></div>`:'';
+  const own=s.by===me||canEdit;
+  showSheet('sortie',`
+    <span class="tag">${esc(TYPES[s.type]||'Sortie')}</span> ${s.ex?'<span class="tag s">Exemple</span>':''}
+    <h2 style="margin-top:8px">${esc(s.titre)}</h2>
+    <dl class="info">
+      <div><dt>Quand</dt><dd style="margin:0">${esc(fLong.format(when(s)))} à ${esc(hh(s))}</dd></div>
+      <div><dt>Départ</dt><dd style="margin:0">${esc(s.lieu)}</dd></div>
+      <div><dt>Parcours</dt><dd style="margin:0">${esc(s.km)} km à ${esc(s.vit)} km/h</dd></div>
+      <div><dt>Capitaine</dt><dd style="margin:0">${esc(capName)}</dd></div>
+      ${s.pret?'<div><dt>Vélo</dt><dd style="margin:0">Prêt possible pour les débutants</dd></div>':''}
+    </dl>
+    ${s.desc?`<p class="card" style="margin-bottom:14px">${esc(s.desc)}</p>`:''}
+    <div class="row"><b>${n} inscrit${n>1?'s':''} sur ${max}</b><span class="meta">${max-n>0?(max-n)+' place'+(max-n>1?'s':'')+' libre'+(max-n>1?'s':''):'complet'}${na?' · '+na+' en attente':''}</span></div>
+    <div class="faces">${faces}</div>
+    ${capBox}
+    <div style="margin-top:18px">${act}</div>
+    ${own?`<div id="delZone" style="margin-top:10px"><button class="btn ghost" data-delask>Annuler la sortie</button></div>`:''}`);
+}
+function sheetOnb(){
+  const p=S.prof||{};
+  const ch=(name,val,label,type,on)=>`<label><input type="${type}" name="${name}" value="${val}" ${on?'checked':''}><span>${label}</span></label>`;
+  showSheet('onb',`<h2>Bienvenue sur Tous à Vélo</h2><p class="meta" style="margin:6px 0 16px">Crée ton profil : 30 secondes.</p>
+  <form id="fOnb">
+    <div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Ton prénom<input id="o-pre" maxlength="30" autocomplete="given-name" value="${esc(p.prenom||names[me]||'')}" placeholder="Léa"></label><label>Ton quartier<input id="o-q" maxlength="50" value="${esc(p.quartier||'')}" placeholder="Chartrons"></label></div>
+    <fieldset class="q"><legend>Ton allure</legend><div class="seg">${[[10,'Je débute'],[12,'Tranquille'],[15,'Régulier'],[18,'Sportif']].map(([v,l])=>ch('oniv',v,l+'<small>'+v+' km/h</small>','radio',(+p.niv||12)===v)).join('')}</div></fieldset>
+    <fieldset class="q"><legend>Quand es-tu dispo ?</legend><div class="seg">${[['matin','Matin'],['aprem','Après-midi'],['soir','Soir'],['we','Week-end']].map(([v,l])=>ch('odispo',v,l,'checkbox',(p.dispo||['we']).includes(v))).join('')}</div></fieldset>
+    <fieldset class="q"><legend>Ce qui te tente</legend><div class="seg">${Object.entries(TYPES).map(([v,l])=>ch('otype',v,l,'checkbox',(p.types||['balade']).includes(v))).join('')}</div></fieldset>
+    <button class="btn" type="submit">Voir mes sorties</button>
+    <button class="btn ghost" type="button" data-close>Plus tard</button>
+  </form>`);
+}
+function sheetDon(){
+  showSheet('don',`<h2>Donner un vélo</h2><p class="meta" style="margin:6px 0 14px">Il roulera à nouveau grâce à un atelier solidaire. +${GAIN.don} Rayons.</p>
+  <form id="fDon">
+    <label>Type de vélo<select id="d-genre"><option>Vélo de ville</option><option>VTC</option><option>VTT</option><option>Vélo de route</option><option>Vélo enfant</option><option>Autre</option></select></label>
+    <label>État<select id="d-etat"><option>Il roule</option><option>Petites réparations</option><option>À remettre en état</option></select></label>
+    <label>Mon quartier<input id="d-q" required maxlength="50" value="${esc(S.prof?.quartier||'')}"></label>
+    <label>Où le déposer<select id="d-dep"><option>Pendant une sortie</option><option>Chez un commerçant partenaire</option><option>Directement à l’atelier solidaire</option></select></label>
+    <button class="btn" type="submit">Proposer mon vélo</button></form>`);
+}
+function sheetDem(){
+  const up=S.sorties.filter(s=>!past(s)&&s.pret).sort((a,b)=>when(a)-when(b));
+  showSheet('dem',`<h2>Emprunter un vélo</h2><p class="meta" style="margin:6px 0 14px">Prêté pour ta première sortie, puis à petit prix si tu veux le garder.</p>
+  <form id="fDem">
+    <label>Ma taille<select id="m-t"><option>Moins de 1,60 m</option><option>1,60 à 1,75 m</option><option>Plus de 1,75 m</option></select></label>
+    <label>Mon quartier<input id="m-q" required maxlength="50" value="${esc(S.prof?.quartier||'')}"></label>
+    <label>Pour quelle sortie<select id="m-s"><option value="">Je ne sais pas encore</option>${up.map(s=>`<option value="${esc(s.titre)} · ${esc(fLong.format(when(s)))}">${esc(s.titre)} · ${esc(fLong.format(when(s)))}</option>`).join('')}</select></label>
+    <button class="btn" type="submit">Envoyer ma demande</button></form>`);
+}
+
+/* ---------- actions ---------- */
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+async function saveProf(patch){
+  if(!profLoaded){toast('Profil en cours de chargement, réessaie dans un instant');return false}
+  const next={...(S.prof||{bons:[]}),...patch};
+  try{await api.set(profPath(),next);S.prof=next;return true}catch{toast('Enregistrement refusé');return false}
+}
+async function join(id){
+  const s=S.sorties.find(x=>x.id===id);if(!s)return;
+  if(insOf(id).length>=(s.max||10)){toast('Désolé, la sortie est complète');return}
+  try{await api.set('inscriptions/'+id+'__'+me,{s:id,u:me,at:Date.now()});toast('Inscrit ! Rendez-vous à '+(s.lieu||'l’heure dite'))}catch{toast('Inscription refusée : demande l’accès contributeur')}
+}
+async function leave(id){
+  try{
+    await api.del('inscriptions/'+id+'__'+me);
+    const w=attOf(id)[0];
+    if(w){await api.set('inscriptions/'+id+'__'+w.u,{s:id,u:w.u,at:Date.now()});await api.del('attente/'+w.id)}
+    toast(w?'Place libérée : elle passe au suivant de la liste':'Place libérée, merci de prévenir');
+  }catch{toast('Action refusée')}
+}
+
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(e.target===$('#scrim')){closeSheet();return}
+  const d=t.dataset;
+  if(d.s){sheetSortie(d.s);return}
+  if(d.f){filter=d.f;V.sorties();return}
+  if(t.id==='tglPast'){showPast=!showPast;V.sorties();return}
+  if('close' in d){closeSheet();return}
+  if(d.join){t.disabled=true;await join(d.join);return}
+  if(d.wait){t.disabled=true;try{await api.set('attente/'+d.wait+'__'+me,{s:d.wait,u:me,at:Date.now()});toast('Tu es sur la liste d’attente')}catch{toast('Action refusée')}return}
+  if(d.unwait){t.disabled=true;try{await api.del('attente/'+d.unwait+'__'+me);toast('Tu as quitté la liste d’attente')}catch{toast('Action refusée')}return}
+  if(t.id==='openOnb'){sheetOnb();return}
+  if(d.leave){t.disabled=true;await leave(d.leave);return}
+  if('delask' in d){$('#delZone').innerHTML='<p style="margin-bottom:8px"><b>Annuler cette sortie ?</b> Les inscrits ne la verront plus.</p><div class="two"><button class="btn ghost" data-delno>Garder</button><button class="btn warn" data-delyes>Annuler la sortie</button></div>';return}
+  if('delno' in d){sheetSortie(curSortie);return}
+  if('delyes' in d){const id=curSortie;closeSheet();try{for(const i of insOf(id))await api.del('inscriptions/'+i.id);await api.del('sorties/'+id);toast('Sortie annulée')}catch{toast('Action refusée')}return}
+  if(d.o){const o=OFFERS.find(x=>x.id===d.o);if(!o||myPoints().solde<o.cout)return;const code='TAV-'+uid().slice(0,4).toUpperCase();
+    if(await saveProf({bons:[...(S.prof?.bons||[]),{code,nom:o.nom,quoi:o.quoi,cout:o.cout,at:Date.now()}]})){toast('Bon créé : '+code);V.rayons();header()}return}
+  if(d.val){const bons=(S.prof?.bons||[]).map(b=>b.code===d.val?{...b,ok:Date.now()}:b);if(await saveProf({bons})){toast('Avantage utilisé, merci !');V.rayons()}return}
+  if(d.adv){const x=S.dons.find(y=>y.id===d.adv);if(x){try{await api.set('dons/'+x.id,{...x,st:Math.min(3,(x.st||0)+1)})}catch{toast('Action refusée')}}return}
+  if(t.id==='bDon'){sheetDon();return}
+  if(t.id==='bDem'){sheetDem();return}
+  if(t.id==='resetDemo'){try{localStorage.removeItem(LK);localStorage.removeItem('tav-me')}catch{}location.hash='sorties';location.reload();return}
+  if(t.id==='hdrR'){location.hash='rayons';return}
+  if(t.id==='hdrMe'){location.hash='profil';return}
+  if(t.id==='bCopy'){try{await navigator.clipboard.writeText(view.dataset.bilan);toast('Bilan copié')}catch{toast('Copie impossible ici')}return}
+});
+$('#scrim').addEventListener('click',e=>{if(e.target.id==='scrim')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openSheet)closeSheet()});
+document.addEventListener('change',e=>{if(e.target.id==='p-cap')$('#p-charte').style.display=e.target.checked?'':'none'});
+
+document.addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,v=id=>f.querySelector('#'+id)?.value?.trim();
+  const btn=f.querySelector('button[type=submit]');btn.disabled=true;
+  try{
+  if(f.id==='fCheck'){
+    const sid=f.dataset.sid,s=S.sorties.find(x=>x.id===sid);
+    if(!s)return;
+    if(v('k-code')!==codeOf(s)){$('#k-err').textContent='Ce n’est pas le bon code. Demande-le au capitaine.';return}
+    await api.set('presences/'+sid+'__'+me,{s:sid,u:me,at:Date.now()});
+    toast('Présence validée : +'+GAIN.sortie+' Rayons !');document.activeElement?.blur?.();sheetSortie(sid);
+  }
+  if(f.id==='fOnb'){
+    const g=n=>[...f.querySelectorAll('[name='+n+']:checked')].map(i=>i.value);
+    if(await saveProf({onb:true,prenom:v('o-pre'),quartier:v('o-q'),niv:+(g('oniv')[0]||12),dispo:g('odispo'),types:g('otype')})){skipOnb=true;closeSheet();filter='tout';showPast=false;location.hash='sorties';V.sorties();toast('Voici les sorties faites pour toi')}
+  }
+  if(f.id==='fCreer'){
+    const s={titre:v('c-titre'),type:v('c-type'),date:v('c-date'),heure:v('c-heure'),lieu:v('c-lieu'),km:Math.max(2,+v('c-km')||10),max:Math.min(12,Math.max(6,+v('c-max')||10)),vit:+f.querySelector('[name=vit]:checked').value,desc:v('c-desc'),pret:$('#c-pret').checked,by:me,at:Date.now(),code:String(1000+Math.floor(Math.random()*9000))};
+    if(when(s)<now()){$('#c-err').textContent='Choisis une date et une heure à venir.';return}
+    const id=uid();s.id=id;
+    try{await api.set('sorties/'+id,s);await api.set('inscriptions/'+id+'__'+me,{s:id,u:me,at:Date.now()})}catch{$('#c-err').textContent='Publication refusée : il faut un accès contributeur à l’appli.';return}
+    toast('Sortie publiée, merci capitaine !');location.hash='sorties';setTimeout(()=>sheetSortie(id),50);
+  }
+  if(f.id==='fProf'){
+    const ok=await saveProf({prenom:v('p-pre'),quartier:v('p-q'),niv:+f.querySelector('[name=pniv]:checked').value,cap:$('#p-cap').checked,c1:$('#p-c1').checked,c2:$('#p-c2').checked,c3:$('#p-c3').checked});
+    if(ok)toast($('#p-cap').checked&&!($('#p-c1').checked&&$('#p-c2').checked&&$('#p-c3').checked)?'Enregistré. Coche la charte pour être capitaine.':'Profil enregistré');
+  }
+  if(f.id==='fDon'){
+    const id=uid();await api.set('dons/'+id,{id,u:me,genre:v('d-genre'),etat:v('d-etat'),quartier:v('d-q'),depot:v('d-dep'),st:0,at:Date.now()});
+    closeSheet();toast('Merci ! Ton vélo va reprendre la route. +'+GAIN.don+' Rayons');
+  }
+  if(f.id==='fDem'){
+    const id=uid();await api.set('demandes/'+id,{id,u:me,taille:v('m-t'),quartier:v('m-q'),sortie:v('m-s'),at:Date.now()});
+    closeSheet();toast('Demande envoyée : un capitaine te recontacte avant la sortie');
+  }
+  }catch{toast('Action refusée : il faut un accès contributeur')}
+  finally{btn.disabled=false}
+});
+
+window.addEventListener('hashchange',()=>{closeSheet();render()});
+
+/* ---------- démarrage ---------- */
+function startWatches(){
+  let first=true;
+  api.watch('sorties',l=>{S.sorties=l;refresh();resolveNames()});
+  api.watch('inscriptions',l=>{S.ins=l;refresh();resolveNames()});
+  api.watch('dons',l=>{S.dons=l;refresh()});
+  api.watch('presences',l=>{S.pres=l;refresh()});
+  api.watch('attente',l=>{S.att=l;refresh()});
+  if(canEdit||mode==='local')api.watch('demandes',l=>{S.dem=l;refresh()});
+  api.watchDoc(profPath(),p=>{profLoaded=true;S.prof=p||{bons:[]};header();if(route()==='rayons')V.rayons();if(first&&route()==='profil')V.profil();if(route()==='sorties'&&!openSheet)V.sorties();if(first&&!(p&&p.onb)&&!skipOnb&&route()==='sorties'&&!openSheet)setTimeout(()=>{if(!openSheet)sheetOnb()},500);first=false});
+}
+const DEMO_N=['Léa Martin','Marc Diallo','Inès Roux','Paul Faure','Sami Benali','Nina Girard','Hugo Lambert','Anne Petit'];
+function seedDemo(){
+  DEMO_N.forEach((n,i)=>names['demo'+i]=n);
+  const o=lr();if(o['demo-v2'])return;
+  const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
+  /* n : inscrits d'exemple · p : présents validés (sorties passées) · moi : le visiteur y était */
+  const demo=[
+    {id:'ex-quais',titre:'Balade des quais',type:'balade',date:d(3),heure:'10:00',lieu:'Miroir d’eau',km:15,vit:12,max:10,pret:true,desc:'On longe les quais jusqu’au pont de pierre, café offert par un commerçant partenaire à l’arrivée.',n:6},
+    {id:'ex-velobus',titre:'Vélobus vers le centre',type:'velobus',date:d(5),heure:'08:15',lieu:'Place Stalingrad',km:6,vit:12,max:8,pret:false,desc:'Vélotaf en groupe pour arriver au travail ensemble, en sécurité.',n:4},
+    {id:'ex-seniors',titre:'Remise en selle seniors',type:'seniors',date:d(2),heure:'14:00',lieu:'Jardin public',km:8,vit:10,max:12,pret:true,desc:'Tout doux, sur pistes cyclables, avec un capitaine formé à la sécurité.',n:8},
+    {id:'ex-chartrons',titre:'Découverte des Chartrons',type:'decouverte',date:d(6),heure:'10:30',lieu:'Quai des Chartrons',km:12,vit:12,max:8,pret:true,desc:'Petites rues, halles et pause café. Sortie complète : inscris-toi sur la liste d’attente.',n:8},
+    {id:'ex-p-jardin',titre:'Boucle du Jardin botanique',type:'balade',date:d(-9),heure:'10:00',lieu:'Jardin botanique',km:14,vit:12,max:10,pret:true,desc:'Boucle tranquille rive droite, retour par le pont de pierre.',n:8,p:7,moi:true},
+    {id:'ex-p-velobus',titre:'Vélobus du lundi',type:'velobus',date:d(-6),heure:'08:15',lieu:'Place Stalingrad',km:6,vit:12,max:8,pret:false,desc:'Trajet domicile-travail en groupe.',n:6,p:6,moi:true},
+    {id:'ex-p-seniors',titre:'Remise en selle seniors',type:'seniors',date:d(-4),heure:'14:00',lieu:'Jardin public',km:8,vit:10,max:12,pret:true,desc:'Sortie douce sur pistes cyclables, pause au kiosque.',n:8,p:8}];
+  for(const x of demo){
+    const {n,p,moi,...r}=x;o['sorties/'+x.id]={...r,ex:true,by:'',at:0};
+    for(let i=0;i<n;i++)o['inscriptions/'+x.id+'__demo'+i]={s:x.id,u:'demo'+i,at:0};
+    for(let i=0;i<(p||0);i++)o['presences/'+x.id+'__demo'+i]={s:x.id,u:'demo'+i,at:0};
+    if(moi){o['inscriptions/'+x.id+'__'+me]={s:x.id,u:me,at:0};o['presences/'+x.id+'__'+me]={s:x.id,u:me,at:0}}
+  }
+  const dons=[
+    {id:'ex-don1',u:'demo2',genre:'Vélo de ville',etat:'Petites réparations',quartier:'Bastide',depot:'Pendant une sortie',st:3},
+    {id:'ex-don2',u:'demo5',genre:'VTC',etat:'Il roule',quartier:'Chartrons',depot:'Chez un commerçant partenaire',st:3},
+    {id:'ex-don3',u:'demo6',genre:'Vélo enfant',etat:'À remettre en état',quartier:'Talence',depot:'Directement à l’atelier solidaire',st:1},
+    {id:'ex-don4',u:me,genre:'Vélo de ville',etat:'Petites réparations',quartier:'Saint-Michel',depot:'Pendant une sortie',st:2}];
+  dons.forEach((x,i)=>o['dons/'+x.id]={...x,at:i});
+  o['demo-v2']=1;lw(o);
+}
+function startLocal(why){
+  if(mode!=='wait')return;
+  mode='local';canEdit=false;
+  try{me=localStorage.getItem('tav-me')||('moi-'+uid());localStorage.setItem('tav-me',me)}catch{me='moi'}
+  seedDemo();
+  const b=$('#banner');b.hidden=false;b.innerHTML='Démo : tout reste sur ton téléphone. <button id="resetDemo" type="button">Recommencer</button>';
+  startWatches();render();
+}
+async function boot(){
+  render();
+  const c=window.claude;
+  if(!c?.use){startLocal();return}
+  const timer=setTimeout(()=>startLocal(),8000);
+  try{
+    db=await c.use('db');usr=await c.use('user');
+  }catch{db=null}
+  clearTimeout(timer);
+  if(!db){db=null;startLocal();return}
+  if(mode==='local'){$('#banner').hidden=true;S.sorties=[];S.ins=[];S.dons=[];S.dem=[]}
+  mode='db';
+  try{me=await usr?.id?.()}catch{}
+  if(!me){try{me=localStorage.getItem('tav-me')||('moi-'+uid());localStorage.setItem('tav-me',me)}catch{me='moi-'+uid()}}
+  try{canEdit=!!(await usr?.canEdit?.())}catch{}
+  startWatches();render();resolveNames();
+}
+boot();
+}
+</script>
+</body>
+</html>
