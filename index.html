@@ -511,10 +511,10 @@ pros(){
   const rows=[['Logistique',412,14],['Comptabilité',356,11],['Service client',298,12],['RH',187,6]].map(([n,km,k])=>({n,km,k}));
   if(eq)rows.push({n:eq,km:st.km,me:1});
   rows.sort((a,b)=>b.km-a.km);
-  const PAY=[['Toi, cycliste','S’inscrire, rouler, gagner des Rayons','0 €',1],['Commerces partenaires','Offrent les avantages, en échange de clients','0 €',1],['Entreprises','Pack vélotaf annuel : sorties, défi, rapport','1 500 à 3 000 €/an'],['Entreprises','Atelier à l’unité (remise en selle, sécurité)','400 €'],['Communes','Convention annuelle','3 000 à 6 000 €/an'],['Mutuelles','Défi santé sponsorisé','3 000 à 5 000 €']];
+  const PAY=[['Toi, cycliste','S’inscrire, rouler, gagner des Rayons','0 €',1],['Entreprises · pilote','3 mois : 12 sorties encadrées, 1 atelier remise en selle, 1 bilan RSE','600 €'],['Entreprises · pack annuel','12 mois : 36 sorties encadrées, 2 ateliers remise en selle, 1 bilan RSE','3 000 €/an'],['Commerces du circuit','Le groupe s’arrête chez eux, le rendez-vous du mois à leur porte, leur nom dans l’appli','500 €/an'],['Pros de santé indépendants','Tiennent un stand de prévention au village santé','0 €',1],['Communes','Subvention ou convention, en plus du modèle','Bonus',1]];
   view.innerHTML=`
   <h1>Gratuit pour toi. Payé par ceux qui y gagnent.</h1>
-  <p class="meta" style="margin:8px 0 16px">Tes sorties ont de la valeur : elles prouvent aux entreprises, aux communes et aux mutuelles que leurs salariés et habitants bougent plus. C’est ce résultat qu’on leur vend. Jamais tes données personnelles.</p>
+  <p class="meta" style="margin:8px 0 16px">Tes sorties ont de la valeur : elles prouvent aux entreprises et aux communes que leurs salariés et habitants bougent plus. C’est ce résultat qu’on leur vend. Jamais tes données personnelles.</p>
   <div class="card pay">${PAY.map(([q,d,v,z])=>`<div><span><b>${q}</b><br><span class="meta">${d}</span></span><b class="${z?'z':''}">${v}</b></div>`).join('')}</div>
   <p class="note">Tarifs de notre modèle économique, à valider avec les premiers clients.</p>
   <div class="cols">
