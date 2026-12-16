@@ -167,6 +167,44 @@ fieldset.q{border:0;padding:0;margin:0}fieldset.q legend{font-weight:700;margin-
 .pay .z{color:var(--green)}
 .report{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 a.btn{display:block;text-align:center;text-decoration:none}
+.home{margin:-18px max(-16px,calc(-1 * env(safe-area-inset-left))) 0;}
+.hh{background:linear-gradient(180deg,#0d1b2a 0%,#13304a 70%,#1a3a55 100%);color:#f2f4ef;padding:28px 20px 0;position:relative;overflow:hidden}
+.hh .k{font:700 14px Barlow;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+.hh h1{font-size:clamp(46px,12vw,72px);line-height:.95;margin-top:6px;color:#f2f4ef}
+.hh h1 em{color:var(--sun);font-style:italic}
+.hh p.c{color:#c4d0da;margin-top:12px;font-size:17px;max-width:520px}
+.hh .ctas{display:grid;gap:10px;margin-top:20px;max-width:520px;position:relative;z-index:2}
+.hh .ctas a{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:16px;padding:14px 16px;min-height:60px;text-decoration:none;font-weight:700;font-size:17px}
+.hh .ctas a small{display:block;font-weight:500;font-size:14px;opacity:.85}
+.hh .ctas a.a1{background:var(--lime);color:var(--navy)}
+.hh .ctas a.a2{background:#f2f4ef;color:var(--navy)}
+.hh .ctas a span.ar{font-size:24px;line-height:1}
+.scene{position:relative;height:150px;margin:18px -20px 0}
+.scene .sunb{position:absolute;right:28px;top:4px;width:62px;height:62px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 10px #ffc83d22,0 0 0 22px #ffc83d11}
+.scene .hill{position:absolute;left:-10%;right:-10%;bottom:28px;height:70px;background:#1f4a3a;border-radius:50% 50% 0 0}
+.scene .hill.h2{left:30%;right:-30%;bottom:22px;height:54px;background:#1d5a40}
+.scene .road{position:absolute;left:0;right:0;bottom:0;height:34px;background:#2a3b4b}
+.scene .road::after{content:"";position:absolute;left:0;right:0;top:16px;height:3px;background:repeating-linear-gradient(90deg,#f2f4ef 0 22px,transparent 22px 44px);animation:dash 1.2s linear infinite}
+.scene .riders{position:absolute;bottom:22px;left:0;display:flex;gap:6px;animation:ride 14s linear infinite;animation-delay:-5s}
+.scene .riders svg{width:62px;height:62px;color:#f2f4ef;animation:bob .6s ease-in-out infinite alternate}
+.scene .riders svg:nth-child(2){animation-delay:.2s;color:var(--lime)}
+.scene .riders svg:nth-child(3){animation-delay:.4s;color:var(--sun);--ray:#f2f4ef}
+@keyframes ride{from{transform:translateX(-220px)}to{transform:translateX(calc(100vw + 20px))}}
+@keyframes dash{to{background-position:-44px 0}}
+@keyframes bob{to{transform:translateY(-3px)}}
+@media(min-width:860px){@keyframes ride{from{transform:translateX(-220px)}to{transform:translateX(900px)}}}
+@media(prefers-reduced-motion:reduce){.scene .riders,.scene .riders svg,.scene .road::after{animation:none}.scene .riders{left:30%}}
+.why{display:grid;gap:10px}
+.why>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.why i{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--green)}
+.why svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.why b.n{font:800 30px "Barlow Condensed";color:var(--green);line-height:1}
+.why .p{font:800 15px Barlow;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;display:grid;gap:4px;font-size:14px}
+.how b{font:800 26px "Barlow Condensed";color:var(--green)}
+@media(min-width:720px){.why{grid-template-columns:repeat(3,minmax(0,1fr))}.why>div{grid-template-columns:1fr;align-content:start;align-items:start}}
+@media(min-width:892px){.home{margin:0}.hh{border-radius:24px}}
 .duo{display:grid;gap:12px;margin-top:16px}
 .duo a{display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;text-decoration:none;color:inherit}
 .duo a:hover{border-color:var(--green)}
@@ -248,13 +286,13 @@ const OFFERS=[
  {id:'bio',ic:'Ép',nom:'Épicerie locale',quoi:'−10 % sur un panier',cout:50},
  {id:'loc',ic:'Lo',nom:'Loueur de vélos',quoi:'1 h de location offerte',cout:40},
 ];
-const GAIN={sortie:10,cap:20,don:30};
+const GAIN={sortie:10,cap:20};
 const LEVELS=[{nom:'Débutant',min:0},{nom:'À l’aise',min:3},{nom:'Autonome',min:10}];
 function level(n){let i=0;LEVELS.forEach((l,k)=>{if(n>=l.min)i=k});const c=LEVELS[i],x=LEVELS[i+1];return {nom:c.nom,next:x?x.nom:null,reste:x?x.min-n:0,pct:x?Math.min(100,(n-c.min)/(x.min-c.min)*100):100}}
 const DON_ST=['Proposé','Collecté','Réparé','Remis en selle'];
 
 let db=null,usr=null,me=null,mode='wait',canEdit=false,profLoaded=false;
-const S={sorties:[],ins:[],dons:[],dem:[],pres:[],att:[],prof:null};
+const S={sorties:[],ins:[],pres:[],att:[],prof:null};
 let skipOnb=false;
 let names={},filter='tout',showPast=false,openSheet=null;
 
@@ -304,10 +342,9 @@ function myPoints(){
     if(s.by===me){if(past(s))cap++;else avenir+=GAIN.cap}
     if(!past(s)&&isIn(s.id)&&!isPres(s.id))avenir+=GAIN.sortie;
   }
-  const dons=S.dons.filter(d=>d.u===me).length;
   const dep=(S.prof?.bons||[]).reduce((a,b)=>a+(b.cout||0),0);
-  const total=roul*GAIN.sortie+cap*GAIN.cap+dons*GAIN.don;
-  return {roul,cap,dons,dep,total,solde:total-dep,avenir};
+  const total=roul*GAIN.sortie+cap*GAIN.cap;
+  return {roul,cap,dep,total,solde:total-dep,avenir};
 }
 function myStats(){
   const mine=S.pres.filter(x=>x.u===me).map(x=>S.sorties.find(s=>s.id===x.s)).filter(Boolean);
@@ -332,13 +369,13 @@ async function resolveNames(){
 
 /* ---------- rendu ---------- */
 const view=$('#view');
-const route=()=>{const h=location.hash.slice(1);return ['accueil','roule','decouvre','mensuel','sorties','rayons','creer','velos','impact','profil','progres','pros'].includes(h)?h:'accueil'};
-function tabs(){const r=route();const m={impact:'pros',velos:'sorties',profil:'progres',roule:'sorties',decouvre:'sorties',mensuel:'sorties'}[r]||r;for(const a of document.querySelectorAll('#tabs a'))a.classList.toggle('on',a.dataset.v===m)}
+const route=()=>{const h=location.hash.slice(1);return ['accueil','roule','decouvre','mensuel','sorties','rayons','creer','impact','profil','progres','pros'].includes(h)?h:'accueil'};
+function tabs(){const r=route();const m={impact:'pros',profil:'progres',roule:'sorties',decouvre:'sorties',mensuel:'sorties'}[r]||r;for(const a of document.querySelectorAll('#tabs a'))a.classList.toggle('on',a.dataset.v===m)}
 function header(){
   const p=myPoints();$('#hdrRv').textContent=p.solde;
   const n=nm(me);$('#hdrMe').textContent=n?initials(me):'Moi';
 }
-const LIVE=['sorties','rayons','velos','impact','progres','pros'];
+const LIVE=['sorties','rayons','impact','progres','pros'];
 function render(){tabs();header();const r=route();V[r]();$('#main').scrollTop=0}
 function refresh(){header();if(LIVE.includes(route()))V[route()]();if(openSheet==='sortie'&&!document.activeElement?.closest?.('#fCheck'))sheetSortie(curSortie)}
 
@@ -381,8 +418,7 @@ sorties(){
   <div class="filters" role="toolbar" aria-label="Filtrer">${fl.map(([k,l])=>`<button data-f="${k}" class="${filter===k?'on':''}">${l}</button>`).join('')}</div>
   <div class="sec"><h2>${showPast?'Sorties passées':'À venir'}</h2><button class="link" id="tglPast">${showPast?'Voir à venir':'Voir passées'}</button></div>
   <div class="list">${list.length?list.map(sortieCard).join(''):`<div class="empty card"><svg viewBox="0 0 100 100"><use href="#bike"/></svg><p><b>Aucune sortie ${showPast?'passée':'prévue'} ici.</b></p><p>Lance la première : il suffit d’un parcours et d’une heure.</p><p style="margin-top:12px"><a class="btn" href="#creer" style="display:inline-block;width:auto;text-decoration:none">Créer une sortie</a></p></div>`}</div>
-  <p class="note">Groupes de 6 à 12 · dès 10 km/h · vélo prêté si besoin.</p>
-  <a class="card" href="#velos" style="display:block;text-decoration:none;color:inherit;margin-top:12px"><b>Pas de vélo, ou un vélo qui dort au garage ?</b><div class="meta">Emprunte-en un pour ta première sortie, ou donne le tien : +${GAIN.don} Rayons.</div></a>`;
+  <p class="note">Groupes de 6 à 12 · dès 10 km/h · vélo prêté si besoin.</p>`;
 },
 creer(){
   const t=todayStr();
@@ -417,7 +453,6 @@ rayons(){
     <div class="card kv">
       <div><span>Présences validées au départ · ${p.roul} × ${GAIN.sortie}</span><b>${p.roul*GAIN.sortie}</b></div>
       <div><span>Sorties menées en capitaine · ${p.cap} × ${GAIN.cap}</span><b>${p.cap*GAIN.cap}</b></div>
-      <div><span>Vélos donnés · ${p.dons} × ${GAIN.don}</span><b>${p.dons*GAIN.don}</b></div>
       <div><span>Dépensés chez les commerçants</span><b style="color:var(--mute)">−${p.dep}</b></div>
     </div>
     ${act.length?`<div class="sec"><h2>Mes bons actifs</h2></div><div class="list">${act.map(b=>`<div class="card"><div class="row"><b>${esc(b.nom)}</b><span class="tag s">${esc(b.cout)} Rayons</span></div><div class="meta">${esc(b.quoi)}</div><div class="code">${esc(b.code)}</div><p class="hint">Montre ce code au commerçant : il valide d’un clic.</p><button class="btn dark" style="margin-top:10px" data-val="${esc(b.code)}">Validé par le commerçant</button></div>`).join('')}</div>`:''}
@@ -430,35 +465,14 @@ rayons(){
     ${used.length?`<div class="sec"><h3>Déjà utilisés</h3></div><div class="card kv">${used.map(b=>`<div><span>${esc(b.quoi)} · ${esc(b.nom)}</span><span class="meta">${esc(b.code)}</span></div>`).join('')}</div>`:''}
   </div></div>`;
 },
-velos(){
-  const remis=S.dons.filter(d=>(d.st||0)>=3).length,tot=S.dons.length,mine=S.dons.filter(d=>d.u===me);
-  const list=canEdit?S.dons:mine;
-  view.innerHTML=`
-  <h1>Pas de vélo ? On en réveille un</h1>
-  <p class="meta" style="margin:8px 0 16px">1 vélo sur 4 ne roule pas en France : environ 9 millions dorment au garage.</p>
-  <div class="card"><div class="row"><b>Vélos collectés</b><span class="cond" style="font-size:28px;font-weight:800;color:var(--green)">${remis} <span style="font-size:18px;color:var(--mute)">/ 30</span></span></div>
-    <div class="bar"><i style="width:${Math.min(100,remis/30*100)}%"></i></div><p class="note">Objectif année 1 · ${tot} vélo${tot>1?'s':''} proposé${tot>1?'s':''} au total</p></div>
-  <div class="two" style="margin-top:12px"><button class="btn" id="bDon">Donner un vélo</button><button class="btn ghost" id="bDem">Emprunter un vélo</button></div>
-  <div class="sec"><h2>Comment ça marche</h2></div>
-  <div class="steps card">
-    <div><span><b>Collecter</b><br><span class="meta">Tu déposes le vélo pendant une sortie ou chez un commerçant partenaire. +${GAIN.don} Rayons.</span></span></div>
-    <div><span><b>Réparer</b><br><span class="meta">Un atelier solidaire le remet en état (par exemple Etu’Récup ou Récup’R).</span></span></div>
-    <div><span><b>Rouler</b><br><span class="meta">Prêté pour une première sortie, puis vendu à petit prix, ou offert aux petits budgets par le CCAS ou un sponsor.</span></span></div>
-  </div>
-  <div class="sec"><h2>${canEdit?'Tous les dons':'Mes dons'}</h2></div>
-  <div class="list">${list.length?list.slice().sort((a,b)=>(b.at||0)-(a.at||0)).map(d=>`<div class="card"><div class="row"><b>${esc(d.genre)} · ${esc(d.etat)}</b><span class="tag ${(d.st||0)>=3?'g':''}">${DON_ST[d.st||0]}</span></div><div class="meta">${esc(d.quartier)} · ${esc(d.depot)}</div><div class="status">${DON_ST.map((_,i)=>`<i class="${i<=(d.st||0)?'on':''}"></i>`).join('')}</div>${canEdit&&(d.st||0)<3?`<button class="link" data-adv="${esc(d.id)}">Passer à « ${DON_ST[(d.st||0)+1]} »</button>`:''}</div>`).join(''):'<div class="card empty">Ton vélo oublié peut rouler à nouveau. Propose-le en un clic.</div>'}</div>
-  ${canEdit&&S.dem.length?`<div class="sec"><h2>Demandes de prêt</h2></div><div class="list">${S.dem.map(d=>`<div class="card"><b>${esc(d.taille)} · ${esc(d.quartier)}</b><div class="meta">Pour la sortie : ${esc(d.sortie||'à définir')}</div></div>`).join('')}</div>`:''}`;
-},
 impact(){
   const ps=S.sorties.filter(past);
   const parts=S.pres.length;
   const km=S.pres.reduce((a,x)=>{const t=S.sorties.find(y=>y.id===x.s);return a+(t?(+t.km||0):0)},0);
   const users=new Set(S.pres.map(i=>i.u)).size;
-  const remis=S.dons.filter(d=>(d.st||0)>=3).length;
   const co2=Math.round(km*0.2);
   const byT=Object.keys(TYPES).map(k=>[TYPES[k],S.sorties.filter(s=>s.type===k).length]);
   const mx=Math.max(1,...byT.map(b=>b[1]));
-  const goals=[['Participants actifs',users,250],['Vélos collectés',remis,30],['Sorties organisées',S.sorties.length,150]];
   view.innerHTML=`
   <h1>${km?`${km.toLocaleString('fr-FR')} km roulés ensemble`:'Le bilan se remplit à chaque sortie'}</h1>
   <p class="meta" style="margin:8px 0 16px">Le bilan que nous remettons aux communes, aux CCAS et aux employeurs partenaires.</p>
@@ -470,11 +484,10 @@ impact(){
   </div>
   <p class="note">CO₂ : environ 0,2 kg par km, si chaque km à vélo remplace un trajet en voiture (ordre de grandeur Ademe).</p>
   <div class="cols">
-  <div><div class="sec"><h2>Objectifs année 1</h2></div><div class="card">${goals.map(([l,v,g])=>`<div class="goal"><div class="row"><b>${l}</b><span>${v.toLocaleString('fr-FR')} / ${g.toLocaleString('fr-FR')}</span></div><div class="bar"><i style="width:${Math.min(100,v/g*100)}%"></i></div></div>`).join('')}</div></div>
   <div><div class="sec"><h2>Sorties par type</h2></div><div class="card typebars">${byT.map(([l,v])=>`<div><span>${l}</span><div class="bar"><i style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`).join('')}</div></div>
   </div>
   <button class="btn dark" id="bCopy" style="margin-top:16px">Copier le bilan</button>`;
-  view.dataset.bilan=`Bilan Tous à Vélo au ${new Date().toLocaleDateString('fr-FR')}\n- ${S.sorties.length} sorties organisées\n- ${parts} participations\n- ${users} cyclistes inscrits\n- ${km} km roulés ensemble, environ ${co2} kg de CO2 évités\n- ${remis} vélos réveillés`;
+  view.dataset.bilan=`Bilan Tous à Vélo au ${new Date().toLocaleDateString('fr-FR')}\n- ${S.sorties.length} sorties organisées\n- ${parts} participations\n- ${users} cyclistes inscrits\n- ${km} km roulés ensemble, environ ${co2} kg de CO2 évités`;
 },
 progres(){
   const p=myPoints(),st=myStats(),L=level(p.roul),eq=S.prof?.eq||'';
@@ -485,12 +498,11 @@ progres(){
    ['100','100 km','100 km roulés en groupe',st.km>=100],
    ['Taf','Vélotaf','Un vélobus validé',st.mine.some(s=>s.type==='velobus')],
    ['8 h','Lève-tôt','Une sortie avant 9 h',st.mine.some(s=>when(s).getHours()<9)],
-   ['Cap','Capitaine','Une sortie menée',p.cap>=1],
-   ['Don','Donateur','Un vélo donné',p.dons>=1]];
+   ['Cap','Capitaine','Une sortie menée',p.cap>=1]];
   view.innerHTML=`
   <section class="wallet"><div class="sun"></div>
     <p>Mon niveau</p><div class="big">${L.nom}</div>
-    <p>${L.next?`Encore ${L.reste} sortie${L.reste>1?'s':''} validée${L.reste>1?'s':''} pour passer « ${L.next} ».`:'Tu roules en autonomie. Prochaine étape : capitaine bénévole.'}</p>
+    <p>${L.next?`Encore ${L.reste} sortie${L.reste>1?'s':''} validée${L.reste>1?'s':''} pour passer « ${L.next} ».`:'Tu roules en autonomie. Prochaine étape : capitaine.'}</p>
     <div class="lvl">${LEVELS.map(l=>`<span class="${l.nom===L.nom?'on':''}">${l.nom}</span>`).join('')}</div>
     ${L.next?`<div class="bar"><i style="width:${L.pct}%"></i></div>`:''}
   </section>
@@ -523,7 +535,7 @@ pros(){
     <div class="rank">${rows.map((r,i)=>`<div class="${r.me?'me':''}"><b class="n">${i+1}</b><span><b>${esc(r.n)}</b><br><span class="meta">${r.me?'ton équipe · tes km validés':r.k+' participants'}</span></span><b>${r.km.toLocaleString('fr-FR')} km</b></div>`).join('')}</div>
     <p class="note">Équipes et chiffres fictifs pour la démo${eq?', sauf ta ligne':''}.${eq?'':' <a class="link" href="#profil">Ajoute ton équipe</a>'}</p></div></div>
   <div><div class="sec"><h2>Ce que reçoit l’employeur</h2><span class="tag s">Exemple</span></div>
-    <div class="report"><b>Rapport mensuel · entreprise fictive</b><p class="meta">Données agrégées et anonymes : aucun nom, aucun trajet individuel.</p>
+    <div class="report"><b>Bilan RSE · entreprise fictive</b><p class="meta">Données agrégées et anonymes : aucun nom, aucun trajet individuel.</p>
     <div class="kv" style="margin-top:8px"><div><span>Salariés participants</span><b>43 sur 180</b></div><div><span>Sorties et vélobus</span><b>18</b></div><div><span>Km roulés en groupe</span><b>1 253</b></div><div><span>CO₂ évité, environ</span><b>251 kg</b></div><div><span>Présence aux sorties réservées</span><b>87 %</b></div><div><span>Nouveaux cyclistes du mois</span><b>9</b></div></div>
     <p class="note">Sert à son plan de mobilité (loi LOM, 50 salariés et plus) et à son bilan RSE.</p></div></div>
   </div>
@@ -531,29 +543,31 @@ pros(){
   <div class="steps card">
     <div><span><b>Tu roules</b><br><span class="meta">Gratuit, en groupe, à ton rythme. Tu gagnes des Rayons et des badges.</span></span></div>
     <div><span><b>On mesure, sans te pister</b><br><span class="meta">Présences validées, km et CO₂, regroupés par entreprise ou par commune.</span></span></div>
-    <div><span><b>Ils paient pour le résultat</b><br><span class="meta">Plus les cyclistes reviennent, plus le rapport vaut cher. C’est ça qui rend Tous à Vélo rentable.</span></span></div>
+    <div><span><b>Ils paient un forfait</b><br><span class="meta">Pilote à 600 €, pack à 3 000 € par an, bilan RSE compris. Quand les salariés reviennent rouler, l’entreprise renouvelle.</span></span></div>
   </div>
   <p class="note">Ta part : ${p.roul} sortie${p.roul>1?'s':''} validée${p.roul>1?'s':''} et ${st.km.toLocaleString('fr-FR')} km.</p>
-  <div class="two" style="margin-top:14px"><a class="btn dark" href="#impact">Bilan public</a><a class="btn ghost" href="#velos">Vélos solidaires</a></div>`;
+  <div class="two" style="margin-top:14px"><a class="btn dark" href="#impact">Bilan public</a><a class="btn ghost" href="#mensuel">Rendez-vous du mois</a></div>`;
 },
 profil(){
   const p=S.prof||{},n=nm(me),pt=myPoints();
   view.innerHTML=`
   <h1>${n?esc(n):'Mon profil'}</h1>
   <p class="meta" style="margin:6px 0 12px">${p.quartier?esc(p.quartier)+' · ':''}${pt.roul} sortie${pt.roul>1?'s':''} roulée${pt.roul>1?'s':''} · ${pt.cap} en capitaine · ${pt.solde} Rayons</p>
-  ${(()=>{const capOk=p.cap&&p.c1&&p.c2&&p.c3;const L=level(pt.roul);const lv=L.nom+(capOk||pt.cap>0?' · Capitaine':'');const nxt=L.next?[L.next,LEVELS.find(l=>l.nom===L.next).min]:null;return `<a class="card" href="#progres" style="display:block;text-decoration:none;color:inherit;margin-bottom:14px"><b>Niveau : ${lv}</b><p class="meta" style="margin-top:2px">Débutant → À l’aise → Autonome · voir mes badges</p>${nxt&&nxt[1]?`<div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,pt.roul/nxt[1]*100)}%"></i></div><p class="hint" style="margin-top:6px">Encore ${Math.max(0,nxt[1]-pt.roul)} sortie${nxt[1]-pt.roul>1?'s':''} pour passer « ${nxt[0]} ».</p>`:nxt?'<p class="hint" style="margin-top:6px">Prochaine étape : coche « devenir capitaine » et la charte ci-dessous.</p>':'<p class="hint" style="margin-top:6px">Tu roules en autonomie. Prochaine étape : capitaine bénévole.</p>'}</a>`})()}
+  ${(()=>{const capOk=p.cap&&p.c1&&p.c2&&p.c3&&p.c4;const L=level(pt.roul);const lv=L.nom+(capOk||pt.cap>0?' · Capitaine':'');const nxt=L.next?[L.next,LEVELS.find(l=>l.nom===L.next).min]:null;return `<a class="card" href="#progres" style="display:block;text-decoration:none;color:inherit;margin-bottom:14px"><b>Niveau : ${lv}</b><p class="meta" style="margin-top:2px">Débutant → À l’aise → Autonome · voir mes badges</p>${nxt&&nxt[1]?`<div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,pt.roul/nxt[1]*100)}%"></i></div><p class="hint" style="margin-top:6px">Encore ${Math.max(0,nxt[1]-pt.roul)} sortie${nxt[1]-pt.roul>1?'s':''} pour passer « ${nxt[0]} ».</p>`:nxt?'<p class="hint" style="margin-top:6px">Prochaine étape : coche « devenir capitaine » et la charte ci-dessous.</p>':'<p class="hint" style="margin-top:6px">Tu roules en autonomie. Prochaine étape : capitaine.</p>'}</a>`})()}
   <form id="fProf" class="card">
     <label>Mon prénom<input id="p-pre" maxlength="30" value="${esc(p.prenom||'')}" placeholder="Léa"></label>
     <label>Mon quartier<input id="p-q" maxlength="50" value="${esc(p.quartier||'')}" placeholder="Chartrons, Bastide, Talence…"></label>
     <label>Mon équipe au travail <span class="hint">(défi entreprise, facultatif)</span><input id="p-eq" maxlength="40" value="${esc(p.eq||'')}" placeholder="Service logistique"></label>
     <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;margin-bottom:6px">Mon allure</legend>
       <div class="seg">${[10,12,15,18].map(v=>`<label><input type="radio" name="pniv" value="${v}" ${(+p.niv||12)===v?'checked':''}><span>${v} km/h</span></label>`).join('')}</div></fieldset>
-    <label class="check"><input type="checkbox" id="p-cap" ${p.cap?'checked':''}> Je veux devenir capitaine bénévole</label>
+    <label class="check"><input type="checkbox" id="p-cap" ${p.cap?'checked':''}> Je veux devenir capitaine</label>
+    <p class="hint">Les capitaines sont des salariés volontaires de nos entreprises partenaires, formés par l’association (secourisme PSC1).</p>
     <div id="p-charte" class="card" style="background:var(--soft);border:0;${p.cap?'':'display:none'}">
       <b>La charte du capitaine</b>
       <label class="check"><input type="checkbox" id="p-c1" ${p.c1?'checked':''}> Je ferme la marche : personne n’est lâché</label>
       <label class="check"><input type="checkbox" id="p-c2" ${p.c2?'checked':''}> Je repère le parcours avant la sortie</label>
       <label class="check"><input type="checkbox" id="p-c3" ${p.c3?'checked':''}> J’ai un gilet visible et une trousse de réparation</label>
+      <label class="check"><input type="checkbox" id="p-c4" ${p.c4?'checked':''}> J’ai suivi la formation PSC1 avec l’association</label>
     </div>
     <button class="btn" type="submit">Enregistrer</button>
   </form>
@@ -571,7 +585,7 @@ const ICO={
   go:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'};
 function nextRdv(){const x=new Date();for(let k=0;k<2;k++){const d=new Date(x.getFullYear(),x.getMonth()+k,1);while(d.getDay()!==6)d.setDate(d.getDate()+1);d.setHours(11);if(d>x)return d}return x}
 const fRdv=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'});
-const rdvCard=()=>`<a class="rdv" href="#mensuel"><span class="d">Le temps fort du mois · ${esc(fRdv.format(nextRdv()))}</span><b style="font-size:18px">Un circuit pour tous, et un village santé à l’arrivée</b><p>Conseils posture et nutrition avec des pros de santé partenaires. Commerces du circuit ouverts pour toi.</p><span class="meta" style="color:var(--lime);font-weight:700">Voir le programme ›</span></a>`;
+const rdvCard=()=>`<a class="rdv" href="#mensuel"><span class="d">Le rendez-vous du mois · ${esc(fRdv.format(nextRdv()))}</span><b style="font-size:18px">Un circuit pour tous, et un village santé à l’arrivée</b><p>Conseils posture et nutrition avec des pros de santé partenaires. Commerces du circuit ouverts pour toi.</p><span class="meta" style="color:var(--lime);font-weight:700">Voir le programme ›</span></a>`;
 const CIRCUITS=[
   {t:'Boucle des deux ponts',km:32,v:18,l:'Miroir d’eau',d:'Rythme soutenu sur les quais, retour rive droite.'},
   {t:'Les coteaux de l’Entre-deux-Mers',km:55,v:22,l:'Place Stalingrad',d:'Du dénivelé, une pause café au milieu.'},
@@ -587,23 +601,34 @@ const SHOPS=[
 Object.assign(V,{
 accueil(){
   view.innerHTML=`
-  <section class="hero">
-    <div><h1>Roulons ensemble.</h1><p>Pour ta santé, pour la planète, pour le lien. Tous à Vélo réunit les gens de ton quartier pour rouler en petit groupe, à ton rythme.</p></div>
-    <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bike"/></svg>
+  <div class="home">
+  <section class="hh">
+    <span class="k">Sorties vélo · Bordeaux</span>
+    <h1>Roulons<br><em>ensemble.</em></h1>
+    <p class="c">Des sorties en petit groupe, à ton rythme, avec un capitaine qui ferme la marche. Gratuit pour toi.</p>
+    <div class="ctas">
+      <a href="#roule" class="a1"><span>Je roule déjà<small>Sorties de groupe, circuits partagés</small></span><span class="ar">›</span></a>
+      <a href="#decouvre" class="a2"><span>Je (re)découvre le vélo<small>Circuit sécurisé, sorties encadrées</small></span><span class="ar">›</span></a>
+    </div>
+    <div class="scene" aria-hidden="true"><div class="sunb"></div><div class="hill"></div><div class="hill h2"></div><div class="road"></div>
+      <div class="riders"><svg viewBox="0 0 100 100"><use href="#bike"/></svg><svg viewBox="0 0 100 100"><use href="#bike"/></svg><svg viewBox="0 0 100 100"><use href="#bike"/></svg></div></div>
   </section>
-  <div class="sec"><h2>Et toi, tu en es où ?</h2></div>
-  <div class="duo" style="margin-top:0">
-    <a href="#roule"><span class="ic">${ICO.roule}</span><span><b class="cond">Je roule déjà</b><span class="meta">Trouve des gens à ton niveau, roule en groupe, partage tes circuits.</span></span>${ICO.go}</a>
-    <a href="#decouvre" class="alt"><span class="ic">${ICO.decouvre}</span><span><b class="cond">Je (re)découvre le vélo</b><span class="meta">Circuit sécurisé, sorties encadrées, prise en main des vélos en libre-service.</span></span>${ICO.go}</a>
   </div>
   <div class="sec"><h2>Pourquoi on roule</h2></div>
-  <div class="pillars">
-    <div><i>${ICO.planete}</i><b>Planète</b><span>Le vélo à la place de la voiture</span></div>
-    <div><i>${ICO.sante}</i><b>Santé</b><span>Bouger, et des pros pour te conseiller</span></div>
-    <div><i>${ICO.lien}</i><b>Lien</b><span>Rouler ensemble, personne n’est lâché</span></div>
+  <div class="why">
+    <div><i>${ICO.planete}</i><span><span class="p">Planète</span><br><b class="n">34 %</b><br><span class="meta">des émissions françaises viennent des transports. Le premier secteur.</span></span></div>
+    <div><i>${ICO.sante}</i><span><span class="p">Santé</span><br><b class="n">95 %</b><br><span class="meta">des adultes sont exposés à un risque par manque d’activité ou trop de temps assis.</span></span></div>
+    <div><i>${ICO.lien}</i><span><span class="p">Lien</span><br><b class="n">60 %</b><br><span class="meta">des Français citent la sécurité comme frein au vélo. En groupe, on ose.</span></span></div>
+  </div>
+  <p class="note">Sources : SDES, chiffres clés du climat 2025 (estimation provisoire) · Anses · baromètre FUB 2025.</p>
+  <div class="sec"><h2>Comment ça marche</h2></div>
+  <div class="how">
+    <div><b>1</b>Choisis ton parcours</div>
+    <div><b>2</b>Inscris-toi à une sortie</div>
+    <div><b>3</b>Roule avec ton groupe</div>
   </div>
   <div style="margin-top:16px">${rdvCard()}</div>
-  <p class="note" style="text-align:center;margin-top:14px">Sobre jusque dans le code : une seule page légère, sans pub ni vidéo.</p>`;
+  <p class="note" style="text-align:center;margin-top:14px">Sobre jusque dans le code : une page légère, sans pub ni vidéo. Prototype hébergé sur GitHub Pages, version finale chez Infomaniak, aux data centers alimentés en électricité 100 % renouvelable.</p>`;
 },
 roule(){
   view.innerHTML=`
@@ -627,12 +652,12 @@ decouvre(){
   <h1 style="margin-top:6px">Tu (re)découvres le vélo ? On t’accompagne.</h1>
   <p class="meta" style="margin:8px 0 16px">Pas besoin d’être sportif, ni même d’avoir un vélo. Tu avances étape par étape, jamais seul.</p>
   <div class="steps card">
-    <div><span><b>Prends en main un vélo en libre-service</b><br><span class="meta">Un capitaine te montre comment le déverrouiller, régler la selle et le rendre à la station. Tu peux aussi emprunter un vélo solidaire.</span></span></div>
+    <div><span><b>Prends en main un vélo en libre-service</b><br><span class="meta">Un capitaine te montre comment le déverrouiller, régler la selle et le rendre à la station.</span></span></div>
     <div><span><b>Roule sur un circuit sécurisé</b><br><span class="meta">Un parcours à l’écart des voitures pour reprendre confiance, à 10 km/h.</span></span></div>
     <div><span><b>Pars en sortie encadrée</b><br><span class="meta">En petit groupe, avec un capitaine qui ferme la marche. Tu fais du sport et tu rencontres du monde.</span></span></div>
   </div>
   <div class="two" style="margin-top:14px"><button class="btn" data-go="decouverte">Sorties découverte</button><button class="btn ghost" data-go="seniors">Remise en selle</button></div>
-  <a class="card" href="#velos" style="display:block;text-decoration:none;color:inherit;margin-top:12px"><b>Pas de vélo ?</b><div class="meta">Emprunte un vélo solidaire pour ta première sortie.</div></a>
+  <div class="card" style="margin-top:12px"><b>Pas de vélo ?</b><div class="meta">Les vélos en libre-service de ta ville suffisent pour commencer. Le capitaine t’aide à en prendre un.</div></div>
   <div style="margin-top:16px">${rdvCard()}</div>`;
 },
 mensuel(){
@@ -640,7 +665,7 @@ mensuel(){
   view.innerHTML=`
   <a class="link" href="#accueil">‹ Accueil</a>
   <section class="wallet" style="margin-top:6px">
-    <p>Le temps fort du mois</p><div class="big" style="font-size:clamp(32px,8vw,48px)">${esc(fRdv.format(d))}</div>
+    <p>Le rendez-vous du mois</p><div class="big" style="font-size:clamp(32px,8vw,48px)">${esc(fRdv.format(d))}</div>
     <p>Le premier samedi de chaque mois, tout le monde roule ensemble : ceux qui roulent déjà et ceux qui découvrent. Deux boucles, un départ, une arrivée commune.</p>
   </section>
   <div class="sec"><h2>Le programme</h2><span class="tag s">Exemple</span></div>
@@ -668,7 +693,7 @@ function sheetSortie(id){
   const s=S.sorties.find(x=>x.id===id);if(!s){closeSheet();return}
   curSortie=id;
   const ins=insOf(id),max=s.max||10,n=ins.length,inn=isIn(id),ps=past(s);
-  const capName=s.by?(s.by===me?'Toi':(nm(s.by)||'Un capitaine bénévole')):'Capitaine à confirmer';
+  const capName=s.by?(s.by===me?'Toi':(nm(s.by)||'Un capitaine')):'Capitaine à confirmer';
   const faces=ins.map(i=>`<span class="${S.pres.some(p=>p.s===id&&p.u===i.u)?'on':''}" title="${esc(nm(i.u)||'Participant')}">${esc(initials(i.u))}</span>`).join('')+Array.from({length:Math.max(0,max-n)},()=>'<span class="free"></span>').join('');
   const pres=presOf(id),ip=isPres(id),pos=attPos(id),na=attOf(id).length,capt=s.by===me;
   const leaveBtn=`<button class="btn ghost" style="margin-top:10px" data-leave="${esc(id)}">J’ai un empêchement</button>`;
@@ -713,24 +738,6 @@ function sheetOnb(){
     <button class="btn ghost" type="button" data-close>Plus tard</button>
   </form>`);
 }
-function sheetDon(){
-  showSheet('don',`<h2>Donner un vélo</h2><p class="meta" style="margin:6px 0 14px">Il roulera à nouveau grâce à un atelier solidaire. +${GAIN.don} Rayons.</p>
-  <form id="fDon">
-    <label>Type de vélo<select id="d-genre"><option>Vélo de ville</option><option>VTC</option><option>VTT</option><option>Vélo de route</option><option>Vélo enfant</option><option>Autre</option></select></label>
-    <label>État<select id="d-etat"><option>Il roule</option><option>Petites réparations</option><option>À remettre en état</option></select></label>
-    <label>Mon quartier<input id="d-q" required maxlength="50" value="${esc(S.prof?.quartier||'')}"></label>
-    <label>Où le déposer<select id="d-dep"><option>Pendant une sortie</option><option>Chez un commerçant partenaire</option><option>Directement à l’atelier solidaire</option></select></label>
-    <button class="btn" type="submit">Proposer mon vélo</button></form>`);
-}
-function sheetDem(){
-  const up=S.sorties.filter(s=>!past(s)&&s.pret).sort((a,b)=>when(a)-when(b));
-  showSheet('dem',`<h2>Emprunter un vélo</h2><p class="meta" style="margin:6px 0 14px">Prêté pour ta première sortie, puis à petit prix si tu veux le garder.</p>
-  <form id="fDem">
-    <label>Ma taille<select id="m-t"><option>Moins de 1,60 m</option><option>1,60 à 1,75 m</option><option>Plus de 1,75 m</option></select></label>
-    <label>Mon quartier<input id="m-q" required maxlength="50" value="${esc(S.prof?.quartier||'')}"></label>
-    <label>Pour quelle sortie<select id="m-s"><option value="">Je ne sais pas encore</option>${up.map(s=>`<option value="${esc(s.titre)} · ${esc(fLong.format(when(s)))}">${esc(s.titre)} · ${esc(fLong.format(when(s)))}</option>`).join('')}</select></label>
-    <button class="btn" type="submit">Envoyer ma demande</button></form>`);
-}
 
 /* ---------- actions ---------- */
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
@@ -773,10 +780,7 @@ document.addEventListener('click',async e=>{
   if(d.o){const o=OFFERS.find(x=>x.id===d.o);if(!o||myPoints().solde<o.cout)return;const code='TAV-'+uid().slice(0,4).toUpperCase();
     if(await saveProf({bons:[...(S.prof?.bons||[]),{code,nom:o.nom,quoi:o.quoi,cout:o.cout,at:Date.now()}]})){toast('Bon créé : '+code);V.rayons();header()}return}
   if(d.val){const bons=(S.prof?.bons||[]).map(b=>b.code===d.val?{...b,ok:Date.now()}:b);if(await saveProf({bons})){toast('Avantage utilisé, merci !');V.rayons()}return}
-  if(d.adv){const x=S.dons.find(y=>y.id===d.adv);if(x){try{await api.set('dons/'+x.id,{...x,st:Math.min(3,(x.st||0)+1)})}catch{toast('Action refusée')}}return}
   if(t.id==='resetDemo'){try{localStorage.removeItem(LK);localStorage.removeItem('tav-me')}catch{}location.hash='accueil';location.reload();return}
-  if(t.id==='bDon'){sheetDon();return}
-  if(t.id==='bDem'){sheetDem();return}
   if(t.id==='hdrR'){location.hash='rayons';return}
   if(t.id==='hdrMe'){location.hash='profil';return}
   if(t.id==='bCopy'){try{await navigator.clipboard.writeText(view.dataset.bilan);toast('Bilan copié')}catch{toast('Copie impossible ici')}return}
@@ -808,16 +812,8 @@ document.addEventListener('submit',async e=>{
     toast('Sortie publiée, merci capitaine !');location.hash='sorties';setTimeout(()=>sheetSortie(id),50);
   }
   if(f.id==='fProf'){
-    const ok=await saveProf({prenom:v('p-pre'),quartier:v('p-q'),niv:+f.querySelector('[name=pniv]:checked').value,eq:v('p-eq'),cap:$('#p-cap').checked,c1:$('#p-c1').checked,c2:$('#p-c2').checked,c3:$('#p-c3').checked});
-    if(ok)toast($('#p-cap').checked&&!($('#p-c1').checked&&$('#p-c2').checked&&$('#p-c3').checked)?'Enregistré. Coche la charte pour être capitaine.':'Profil enregistré');
-  }
-  if(f.id==='fDon'){
-    const id=uid();await api.set('dons/'+id,{id,u:me,genre:v('d-genre'),etat:v('d-etat'),quartier:v('d-q'),depot:v('d-dep'),st:0,at:Date.now()});
-    closeSheet();toast('Merci ! Ton vélo va reprendre la route. +'+GAIN.don+' Rayons');
-  }
-  if(f.id==='fDem'){
-    const id=uid();await api.set('demandes/'+id,{id,u:me,taille:v('m-t'),quartier:v('m-q'),sortie:v('m-s'),at:Date.now()});
-    closeSheet();toast('Demande envoyée : un capitaine te recontacte avant la sortie');
+    const ok=await saveProf({prenom:v('p-pre'),quartier:v('p-q'),niv:+f.querySelector('[name=pniv]:checked').value,eq:v('p-eq'),cap:$('#p-cap').checked,c1:$('#p-c1').checked,c2:$('#p-c2').checked,c3:$('#p-c3').checked,c4:$('#p-c4').checked});
+    if(ok)toast($('#p-cap').checked&&!($('#p-c1').checked&&$('#p-c2').checked&&$('#p-c3').checked&&$('#p-c4').checked)?'Enregistré. Coche la charte pour être capitaine.':'Profil enregistré');
   }
   }catch{toast('Action refusée : il faut un accès contributeur')}
   finally{btn.disabled=false}
@@ -830,10 +826,8 @@ function startWatches(){
   let first=true;
   api.watch('sorties',l=>{S.sorties=l;refresh();resolveNames()});
   api.watch('inscriptions',l=>{S.ins=l;refresh();resolveNames()});
-  api.watch('dons',l=>{S.dons=l;refresh()});
   api.watch('presences',l=>{S.pres=l;refresh()});
   api.watch('attente',l=>{S.att=l;refresh()});
-  if(canEdit||mode==='local')api.watch('demandes',l=>{S.dem=l;refresh()});
   api.watchDoc(profPath(),p=>{profLoaded=true;S.prof=p||{bons:[]};header();if(route()==='rayons')V.rayons();if(first&&route()==='profil')V.profil();if(route()==='sorties'&&!openSheet)V.sorties();if(first&&!(p&&p.onb)&&!skipOnb&&route()==='sorties'&&!openSheet)setTimeout(()=>{if(!openSheet)sheetOnb()},500);first=false});
 }
 const DEMO_N=['Léa Martin','Marc Diallo','Inès Roux','Paul Faure','Sami Benali','Nina Girard','Hugo Lambert','Anne Petit'];
@@ -856,12 +850,6 @@ function seedDemo(){
     for(let i=0;i<(p||0);i++)o['presences/'+x.id+'__demo'+i]={s:x.id,u:'demo'+i,at:0};
     if(moi){o['inscriptions/'+x.id+'__'+me]={s:x.id,u:me,at:0};o['presences/'+x.id+'__'+me]={s:x.id,u:me,at:0}}
   }
-  const dons=[
-    {id:'ex-don1',u:'demo2',genre:'Vélo de ville',etat:'Petites réparations',quartier:'Bastide',depot:'Pendant une sortie',st:3},
-    {id:'ex-don2',u:'demo5',genre:'VTC',etat:'Il roule',quartier:'Chartrons',depot:'Chez un commerçant partenaire',st:3},
-    {id:'ex-don3',u:'demo6',genre:'Vélo enfant',etat:'À remettre en état',quartier:'Talence',depot:'Directement à l’atelier solidaire',st:1},
-    {id:'ex-don4',u:me,genre:'Vélo de ville',etat:'Petites réparations',quartier:'Saint-Michel',depot:'Pendant une sortie',st:2}];
-  dons.forEach((x,i)=>o['dons/'+x.id]={...x,at:i});
   o['demo-v3']=1;lw(o);
 }
 function startLocal(why){
@@ -882,7 +870,7 @@ async function boot(){
   }catch{db=null}
   clearTimeout(timer);
   if(!db){db=null;startLocal();return}
-  if(mode==='local'){$('#banner').hidden=true;S.sorties=[];S.ins=[];S.dons=[];S.dem=[]}
+  if(mode==='local'){$('#banner').hidden=true;S.sorties=[];S.ins=[]}
   mode='db';
   try{me=await usr?.id?.()}catch{}
   if(!me){try{me=localStorage.getItem('tav-me')||('moi-'+uid());localStorage.setItem('tav-me',me)}catch{me='moi-'+uid()}}
