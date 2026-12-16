@@ -424,7 +424,7 @@ creer(){
   const t=todayStr();
   view.innerHTML=`
   <h1>Créer une sortie</h1>
-  <p class="meta" style="margin:6px 0 18px">Tu deviens organisateur : tu accueilles le groupe et tu fermes la marche. Les sorties encadrées (entreprise, découverte) ont, elles, 2 capitaines formés. +${GAIN.cap} Rayons après la sortie.</p>
+  <p class="meta" style="margin:6px 0 18px">Tu deviens organisateur : tu accueilles le groupe et tu fermes la marche. +${GAIN.cap} Rayons après la sortie. Les sorties encadrées (entreprise, découverte) ont, elles, 2 capitaines formés.</p>
   <form id="fCreer" class="card">
     <label>Nom de la sortie<input id="c-titre" required maxlength="60" placeholder="Balade des quais"></label>
     <label>Type<select id="c-type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
