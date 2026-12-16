@@ -167,6 +167,29 @@ fieldset.q{border:0;padding:0;margin:0}fieldset.q legend{font-weight:700;margin-
 .pay .z{color:var(--green)}
 .report{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 a.btn{display:block;text-align:center;text-decoration:none}
+.duo{display:grid;gap:12px;margin-top:16px}
+.duo a{display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;text-decoration:none;color:inherit}
+.duo a:hover{border-color:var(--green)}
+.duo a .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--green);color:var(--onGreen)}
+.duo a.alt .ic{background:var(--sun);color:var(--navy)}
+.duo a svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.duo a>svg{width:20px;height:20px;color:var(--mute)}
+.duo b.cond{display:block;font-size:24px;font-weight:800;font-style:italic}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pillars div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;display:grid;gap:4px;justify-items:center}
+.pillars i{width:48px;height:48px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--green)}
+.pillars svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pillars b{font:800 20px "Barlow Condensed"}
+.pillars span{font-size:13px;color:var(--mute);line-height:1.3}
+.rdv{background:var(--navy);color:#f2f4ef;border-radius:20px;padding:18px;display:grid;gap:8px;text-decoration:none}
+.rdv .d{font:italic 800 20px "Barlow Condensed";color:var(--lime)}
+.rdv p,.rdv .meta{color:#c4d0da}
+.stops{display:grid;gap:0}
+.stops>div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.stops>div:last-child{border:0}
+.stops .h{font:800 20px "Barlow Condensed";color:var(--green)}
+.stand{display:grid;gap:6px}
+.stand ul{margin:4px 0 0;padding-left:20px;color:var(--mute);font-size:15px}
 @media(max-width:480px){.seg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:720px){.figs{grid-template-columns:repeat(4,minmax(0,1fr))}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -175,7 +198,7 @@ a.btn{display:block;text-align:center;text-decoration:none}
 <body>
 <div class="banner" id="banner" hidden></div>
 <header>
-  <a class="brand" href="#sorties" aria-label="Tous à Vélo, accueil">
+  <a class="brand" href="#accueil" aria-label="Tous à Vélo, accueil">
     <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#bike"/></svg>
     <span>Tous à <b>Vélo</b></span>
   </a>
@@ -309,8 +332,8 @@ async function resolveNames(){
 
 /* ---------- rendu ---------- */
 const view=$('#view');
-const route=()=>{const h=location.hash.slice(1);return ['sorties','rayons','creer','velos','impact','profil','progres','pros'].includes(h)?h:'sorties'};
-function tabs(){const r=route();const m={impact:'pros',velos:'sorties',profil:'progres'}[r]||r;for(const a of document.querySelectorAll('#tabs a'))a.classList.toggle('on',a.dataset.v===m)}
+const route=()=>{const h=location.hash.slice(1);return ['accueil','roule','decouvre','mensuel','sorties','rayons','creer','velos','impact','profil','progres','pros'].includes(h)?h:'accueil'};
+function tabs(){const r=route();const m={impact:'pros',velos:'sorties',profil:'progres',roule:'sorties',decouvre:'sorties',mensuel:'sorties'}[r]||r;for(const a of document.querySelectorAll('#tabs a'))a.classList.toggle('on',a.dataset.v===m)}
 function header(){
   const p=myPoints();$('#hdrRv').textContent=p.solde;
   const n=nm(me);$('#hdrMe').textContent=n?initials(me):'Moi';
@@ -538,6 +561,105 @@ profil(){
 }
 };
 
+/* ---------- accueil et parcours ---------- */
+const ICO={
+  roule:'<svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-8h6l2 8M10 8l4 8M9 5h3"/></svg>',
+  decouvre:'<svg viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg>',
+  planete:'<svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/></svg>',
+  sante:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg>',
+  lien:'<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M10 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>',
+  go:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'};
+function nextRdv(){const x=new Date();for(let k=0;k<2;k++){const d=new Date(x.getFullYear(),x.getMonth()+k,1);while(d.getDay()!==6)d.setDate(d.getDate()+1);d.setHours(11);if(d>x)return d}return x}
+const fRdv=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const rdvCard=()=>`<a class="rdv" href="#mensuel"><span class="d">Le temps fort du mois · ${esc(fRdv.format(nextRdv()))}</span><b style="font-size:18px">Un circuit pour tous, et un village santé à l’arrivée</b><p>Conseils posture et nutrition avec des pros de santé partenaires. Commerces du circuit ouverts pour toi.</p><span class="meta" style="color:var(--lime);font-weight:700">Voir le programme ›</span></a>`;
+const CIRCUITS=[
+  {t:'Boucle des deux ponts',km:32,v:18,l:'Miroir d’eau',d:'Rythme soutenu sur les quais, retour rive droite.'},
+  {t:'Les coteaux de l’Entre-deux-Mers',km:55,v:22,l:'Place Stalingrad',d:'Du dénivelé, une pause café au milieu.'},
+  {t:'Boucle de la voie verte',km:40,v:20,l:'Pont de pierre',d:'Voie verte, idéale pour rouler en peloton sans voiture.'}];
+const STANDS=[
+  ['Stand posture','Un kiné, un posturologue ou un ostéopathe, selon les mois.',['Tu as mal au dos, aux genoux, aux poignets ? On regarde ta position.','Hauteur et recul de selle vérifiés sur place.','Quelques étirements pour la récup.']],
+  ['Stand nutrition','Un diététicien ou une diététicienne nutritionniste.',['Boire avant d’avoir soif : un bidon par heure, à adapter à la chaleur.','Au-delà d’une heure, manger un peu et souvent : 30 à 60 g de glucides par heure selon l’effort.','Quoi mettre dans ta poche pour ta prochaine sortie.']]];
+const SHOPS=[
+  ['Km 0','Café de la place','Café offert au départ avec tes Rayons'],
+  ['Km 12','Boulangerie du quartier','Pause viennoiserie à mi-parcours'],
+  ['Km 18','Atelier cycles partenaire','Petit contrôle gratuit : freins, pression'],
+  ['Arrivée','Épicerie locale','Ravito et produits du coin au village santé']];
+Object.assign(V,{
+accueil(){
+  view.innerHTML=`
+  <section class="hero">
+    <div><h1>Roulons ensemble.</h1><p>Pour ta santé, pour la planète, pour le lien. Tous à Vélo réunit les gens de ton quartier pour rouler en petit groupe, à ton rythme.</p></div>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bike"/></svg>
+  </section>
+  <div class="sec"><h2>Et toi, tu en es où ?</h2></div>
+  <div class="duo" style="margin-top:0">
+    <a href="#roule"><span class="ic">${ICO.roule}</span><span><b class="cond">Je roule déjà</b><span class="meta">Trouve des gens à ton niveau, roule en groupe, partage tes circuits.</span></span>${ICO.go}</a>
+    <a href="#decouvre" class="alt"><span class="ic">${ICO.decouvre}</span><span><b class="cond">Je (re)découvre le vélo</b><span class="meta">Circuit sécurisé, sorties encadrées, prise en main des vélos en libre-service.</span></span>${ICO.go}</a>
+  </div>
+  <div class="sec"><h2>Pourquoi on roule</h2></div>
+  <div class="pillars">
+    <div><i>${ICO.planete}</i><b>Planète</b><span>Le vélo à la place de la voiture</span></div>
+    <div><i>${ICO.sante}</i><b>Santé</b><span>Bouger, et des pros pour te conseiller</span></div>
+    <div><i>${ICO.lien}</i><b>Lien</b><span>Rouler ensemble, personne n’est lâché</span></div>
+  </div>
+  <div style="margin-top:16px">${rdvCard()}</div>
+  <p class="note" style="text-align:center;margin-top:14px">Sobre jusque dans le code : une seule page légère, sans pub ni vidéo.</p>`;
+},
+roule(){
+  view.innerHTML=`
+  <a class="link" href="#accueil">‹ Accueil</a>
+  <h1 style="margin-top:6px">Tu roules déjà. Arrête de rouler seul.</h1>
+  <p class="meta" style="margin:8px 0 16px">Tu as le vélo et les jambes. Il te manque des gens à ton niveau et de nouveaux parcours. On s’en occupe.</p>
+  <div class="steps card">
+    <div><span><b>Choisis ton allure</b><br><span class="meta">15, 18 km/h ou plus : tu ne roules qu’avec des gens de ton niveau.</span></span></div>
+    <div><span><b>Rejoins une sortie de groupe</b><br><span class="meta">Ou crée la tienne et deviens capitaine.</span></span></div>
+    <div><span><b>Partage tes circuits</b><br><span class="meta">Ton parcours préféré devient une sortie que d’autres peuvent suivre.</span></span></div>
+  </div>
+  <div class="sec"><h2>Circuits partagés</h2><span class="tag s">Exemple</span></div>
+  <div class="list">${CIRCUITS.map(c=>`<div class="card"><div class="row"><b>${esc(c.t)}</b><span class="tag">${c.km} km · ${c.v} km/h</span></div><div class="meta">Départ ${esc(c.l)} · ${esc(c.d)}</div></div>`).join('')}</div>
+  <p class="note">Circuits donnés en exemple pour la démo.</p>
+  <div class="two" style="margin-top:14px"><button class="btn" data-go="tout">Voir les sorties</button><a class="btn ghost" href="#creer">Partager un circuit</a></div>
+  <div style="margin-top:16px">${rdvCard()}</div>`;
+},
+decouvre(){
+  view.innerHTML=`
+  <a class="link" href="#accueil">‹ Accueil</a>
+  <h1 style="margin-top:6px">Tu (re)découvres le vélo ? On t’accompagne.</h1>
+  <p class="meta" style="margin:8px 0 16px">Pas besoin d’être sportif, ni même d’avoir un vélo. Tu avances étape par étape, jamais seul.</p>
+  <div class="steps card">
+    <div><span><b>Prends en main un vélo en libre-service</b><br><span class="meta">Un capitaine te montre comment le déverrouiller, régler la selle et le rendre à la station. Tu peux aussi emprunter un vélo solidaire.</span></span></div>
+    <div><span><b>Roule sur un circuit sécurisé</b><br><span class="meta">Un parcours à l’écart des voitures pour reprendre confiance, à 10 km/h.</span></span></div>
+    <div><span><b>Pars en sortie encadrée</b><br><span class="meta">En petit groupe, avec un capitaine qui ferme la marche. Tu fais du sport et tu rencontres du monde.</span></span></div>
+  </div>
+  <div class="two" style="margin-top:14px"><button class="btn" data-go="decouverte">Sorties découverte</button><button class="btn ghost" data-go="seniors">Remise en selle</button></div>
+  <a class="card" href="#velos" style="display:block;text-decoration:none;color:inherit;margin-top:12px"><b>Pas de vélo ?</b><div class="meta">Emprunte un vélo solidaire pour ta première sortie.</div></a>
+  <div style="margin-top:16px">${rdvCard()}</div>`;
+},
+mensuel(){
+  const d=nextRdv();
+  view.innerHTML=`
+  <a class="link" href="#accueil">‹ Accueil</a>
+  <section class="wallet" style="margin-top:6px">
+    <p>Le temps fort du mois</p><div class="big" style="font-size:clamp(32px,8vw,48px)">${esc(fRdv.format(d))}</div>
+    <p>Le premier samedi de chaque mois, tout le monde roule ensemble : ceux qui roulent déjà et ceux qui découvrent. Deux boucles, un départ, une arrivée commune.</p>
+  </section>
+  <div class="sec"><h2>Le programme</h2><span class="tag s">Exemple</span></div>
+  <div class="card stops">
+    <div><span class="h">9 h</span><span><b>Départ commun</b><br><span class="meta">Boucle découverte de 15 km à 10 km/h, ou boucle sportive de 40 km.</span></span></div>
+    <div><span class="h">11 h</span><span><b>Arrivée au village santé</b><br><span class="meta">Les deux groupes se retrouvent.</span></span></div>
+    <div><span class="h">12 h</span><span><b>Ravito chez les commerçants</b><br><span class="meta">Tes Rayons servent ici.</span></span></div>
+  </div>
+  <div class="sec"><h2>Le village santé</h2></div>
+  <p class="meta" style="margin:-4px 0 10px">Des professionnels de santé indépendants viennent te conseiller, gratuitement. Ce que tu apprends ici te sert à chaque sortie.</p>
+  <div class="cols">${STANDS.map(([t,q,l])=>`<div class="card stand"><b>${t}</b><span class="meta">${q}</span><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+  <p class="note">Repères généraux, à adapter avec le pro sur place. Ce ne sont pas des consultations médicales.</p>
+  <div class="sec"><h2>Commerces du circuit</h2><span class="tag s">Exemple</span></div>
+  <div class="card stops">${SHOPS.map(([k,n,q])=>`<div><span class="h">${k}</span><span><b>${n}</b><br><span class="meta">${q}</span></span></div>`).join('')}</div>
+  <p class="note">Commerces fictifs, donnés en exemple : aucun partenariat signé à ce jour.</p>
+  <div class="two" style="margin-top:14px"><a class="btn" href="#roule">Je roule déjà</a><a class="btn ghost" href="#decouvre">Je (re)découvre</a></div>`;
+}
+});
+
 /* ---------- feuilles ---------- */
 let curSortie=null;
 function showSheet(kind,html){openSheet=kind;$('#sheet').innerHTML='<div class="grab"></div><button class="x" data-close aria-label="Fermer">×</button>'+html;$('#scrim').classList.add('on');}
@@ -637,6 +759,7 @@ document.addEventListener('click',async e=>{
   const d=t.dataset;
   if(d.s){sheetSortie(d.s);return}
   if(d.f){filter=d.f;V.sorties();return}
+  if(d.go){filter=d.go;showPast=false;location.hash='sorties';return}
   if(t.id==='tglPast'){showPast=!showPast;V.sorties();return}
   if('close' in d){closeSheet();return}
   if(d.join){t.disabled=true;await join(d.join);return}
@@ -651,7 +774,7 @@ document.addEventListener('click',async e=>{
     if(await saveProf({bons:[...(S.prof?.bons||[]),{code,nom:o.nom,quoi:o.quoi,cout:o.cout,at:Date.now()}]})){toast('Bon créé : '+code);V.rayons();header()}return}
   if(d.val){const bons=(S.prof?.bons||[]).map(b=>b.code===d.val?{...b,ok:Date.now()}:b);if(await saveProf({bons})){toast('Avantage utilisé, merci !');V.rayons()}return}
   if(d.adv){const x=S.dons.find(y=>y.id===d.adv);if(x){try{await api.set('dons/'+x.id,{...x,st:Math.min(3,(x.st||0)+1)})}catch{toast('Action refusée')}}return}
-  if(t.id==='resetDemo'){try{localStorage.removeItem(LK);localStorage.removeItem('tav-me')}catch{}location.hash='sorties';location.reload();return}
+  if(t.id==='resetDemo'){try{localStorage.removeItem(LK);localStorage.removeItem('tav-me')}catch{}location.hash='accueil';location.reload();return}
   if(t.id==='bDon'){sheetDon();return}
   if(t.id==='bDem'){sheetDem();return}
   if(t.id==='hdrR'){location.hash='rayons';return}
