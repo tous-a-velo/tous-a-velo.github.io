@@ -561,13 +561,13 @@ profil(){
     <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;margin-bottom:6px">Mon allure</legend>
       <div class="seg">${[10,12,15,18].map(v=>`<label><input type="radio" name="pniv" value="${v}" ${(+p.niv||12)===v?'checked':''}><span>${v} km/h</span></label>`).join('')}</div></fieldset>
     <label class="check"><input type="checkbox" id="p-cap" ${p.cap?'checked':''}> Je veux devenir capitaine</label>
-    <p class="hint">Les capitaines sont des salariés volontaires de nos entreprises partenaires, formés par l’association (secourisme PSC1).</p>
+    <p class="hint">Les capitaines sont des salariés volontaires de nos entreprises partenaires : 4 formés par entreprise, 2 par sortie. Formation secourisme PSC1 avec la Croix-Rouge.</p>
     <div id="p-charte" class="card" style="background:var(--soft);border:0;${p.cap?'':'display:none'}">
       <b>La charte du capitaine</b>
       <label class="check"><input type="checkbox" id="p-c1" ${p.c1?'checked':''}> Je ferme la marche : personne n’est lâché</label>
       <label class="check"><input type="checkbox" id="p-c2" ${p.c2?'checked':''}> Je repère le parcours avant la sortie</label>
       <label class="check"><input type="checkbox" id="p-c3" ${p.c3?'checked':''}> J’ai un gilet visible et une trousse de réparation</label>
-      <label class="check"><input type="checkbox" id="p-c4" ${p.c4?'checked':''}> J’ai suivi la formation PSC1 avec l’association</label>
+      <label class="check"><input type="checkbox" id="p-c4" ${p.c4?'checked':''}> J’ai suivi la formation PSC1 (Croix-Rouge)</label>
     </div>
     <button class="btn" type="submit">Enregistrer</button>
   </form>
@@ -585,7 +585,7 @@ const ICO={
   go:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'};
 function nextRdv(){const x=new Date();for(let k=0;k<2;k++){const d=new Date(x.getFullYear(),x.getMonth()+k,1);while(d.getDay()!==6)d.setDate(d.getDate()+1);d.setHours(11);if(d>x)return d}return x}
 const fRdv=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'});
-const rdvCard=()=>`<a class="rdv" href="#mensuel"><span class="d">Le rendez-vous du mois · ${esc(fRdv.format(nextRdv()))}</span><b style="font-size:18px">Un circuit pour tous, et un village santé à l’arrivée</b><p>Conseils posture et nutrition avec des pros de santé partenaires. Commerces du circuit ouverts pour toi.</p><span class="meta" style="color:var(--lime);font-weight:700">Voir le programme ›</span></a>`;
+const rdvCard=()=>`<a class="rdv" href="#mensuel"><span class="d">Le rendez-vous du mois · ${esc(fRdv.format(nextRdv()))}</span><b style="font-size:18px">Une sortie pour tous, et un village santé à l’arrivée</b><p>Conseils posture et nutrition avec des pros de santé partenaires. Commerces du circuit ouverts pour toi.</p><span class="meta" style="color:var(--lime);font-weight:700">Voir le programme ›</span></a>`;
 const CIRCUITS=[
   {t:'Boucle des deux ponts',km:32,v:18,l:'Miroir d’eau',d:'Rythme soutenu sur les quais, retour rive droite.'},
   {t:'Les coteaux de l’Entre-deux-Mers',km:55,v:22,l:'Place Stalingrad',d:'Du dénivelé, une pause café au milieu.'},
@@ -608,7 +608,7 @@ accueil(){
     <p class="c">Des sorties en petit groupe, à ton rythme, avec un capitaine qui ferme la marche. Gratuit pour toi.</p>
     <div class="ctas">
       <a href="#roule" class="a1"><span>Je roule déjà<small>Sorties de groupe, circuits partagés</small></span><span class="ar">›</span></a>
-      <a href="#decouvre" class="a2"><span>Je (re)découvre le vélo<small>Circuit sécurisé, sorties encadrées</small></span><span class="ar">›</span></a>
+      <a href="#decouvre" class="a2"><span>Je (re)découvre le vélo<small>Pistes cyclables, sorties encadrées</small></span><span class="ar">›</span></a>
     </div>
     <div class="scene" aria-hidden="true"><div class="sunb"></div><div class="hill"></div><div class="hill h2"></div><div class="road"></div>
       <div class="riders"><svg viewBox="0 0 100 100"><use href="#bike"/></svg><svg viewBox="0 0 100 100"><use href="#bike"/></svg><svg viewBox="0 0 100 100"><use href="#bike"/></svg></div></div>
@@ -653,7 +653,7 @@ decouvre(){
   <p class="meta" style="margin:8px 0 16px">Pas besoin d’être sportif, ni même d’avoir un vélo. Tu avances étape par étape, jamais seul.</p>
   <div class="steps card">
     <div><span><b>Prends en main un vélo en libre-service</b><br><span class="meta">Un capitaine te montre comment le déverrouiller, régler la selle et le rendre à la station.</span></span></div>
-    <div><span><b>Roule sur un circuit sécurisé</b><br><span class="meta">Un parcours à l’écart des voitures pour reprendre confiance, à 10 km/h.</span></span></div>
+    <div><span><b>Roule sur pistes cyclables et voies vertes</b><br><span class="meta">Des parcours à l’écart des voitures, choisis par les capitaines, pour reprendre confiance à 10 km/h.</span></span></div>
     <div><span><b>Pars en sortie encadrée</b><br><span class="meta">En petit groupe, avec un capitaine qui ferme la marche. Tu fais du sport et tu rencontres du monde.</span></span></div>
   </div>
   <div class="two" style="margin-top:14px"><button class="btn" data-go="decouverte">Sorties découverte</button><button class="btn ghost" data-go="seniors">Remise en selle</button></div>
