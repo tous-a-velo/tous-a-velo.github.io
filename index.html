@@ -424,7 +424,7 @@ creer(){
   const t=todayStr();
   view.innerHTML=`
   <h1>Créer une sortie</h1>
-  <p class="meta" style="margin:6px 0 18px">Tu deviens capitaine : tu accueilles le groupe et tu fermes la marche. +${GAIN.cap} Rayons après la sortie.</p>
+  <p class="meta" style="margin:6px 0 18px">Tu deviens organisateur : tu accueilles le groupe et tu fermes la marche. +${GAIN.cap} Rayons après la sortie. Les sorties encadrées (entreprise, découverte) ont, elles, 2 capitaines formés.</p>
   <form id="fCreer" class="card">
     <label>Nom de la sortie<input id="c-titre" required maxlength="60" placeholder="Balade des quais"></label>
     <label>Type<select id="c-type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
@@ -433,7 +433,7 @@ creer(){
     <div class="two"><label>Distance (km)<input id="c-km" type="number" min="2" max="120" value="15" required inputmode="numeric"></label><label>Places (6 à 12)<input id="c-max" type="number" min="6" max="12" value="10" required inputmode="numeric"></label></div>
     <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;margin-bottom:6px">Allure</legend>
       <div class="seg">${[10,12,15,18].map((v,i)=>`<label><input type="radio" name="vit" value="${v}" ${v===12?'checked':''}><span>${v} km/h</span></label>`).join('')}</div></fieldset>
-    <label>Le mot du capitaine <span class="hint">(parcours, pause café, matériel…)</span><textarea id="c-desc" maxlength="400" placeholder="On longe les quais jusqu’au pont de pierre, pause café à mi-parcours."></textarea></label>
+    <label>Le mot de l’organisateur <span class="hint">(parcours, pause café, matériel…)</span><textarea id="c-desc" maxlength="400" placeholder="On longe les quais jusqu’au pont de pierre, pause café à mi-parcours."></textarea></label>
     <label class="check"><input type="checkbox" id="c-pret"> Un vélo peut être prêté aux débutants</label>
     <button class="btn" type="submit">Publier la sortie</button>
     <p class="hint" id="c-err" role="alert"></p>
@@ -452,7 +452,7 @@ rayons(){
     <div class="sec"><h2>Comment je gagne</h2></div>
     <div class="card kv">
       <div><span>Présences validées au départ · ${p.roul} × ${GAIN.sortie}</span><b>${p.roul*GAIN.sortie}</b></div>
-      <div><span>Sorties menées en capitaine · ${p.cap} × ${GAIN.cap}</span><b>${p.cap*GAIN.cap}</b></div>
+      <div><span>Sorties organisées · ${p.cap} × ${GAIN.cap}</span><b>${p.cap*GAIN.cap}</b></div>
       <div><span>Dépensés chez les commerçants</span><b style="color:var(--mute)">−${p.dep}</b></div>
     </div>
     ${act.length?`<div class="sec"><h2>Mes bons actifs</h2></div><div class="list">${act.map(b=>`<div class="card"><div class="row"><b>${esc(b.nom)}</b><span class="tag s">${esc(b.cout)} Rayons</span></div><div class="meta">${esc(b.quoi)}</div><div class="code">${esc(b.code)}</div><p class="hint">Montre ce code au commerçant : il valide d’un clic.</p><button class="btn dark" style="margin-top:10px" data-val="${esc(b.code)}">Validé par le commerçant</button></div>`).join('')}</div>`:''}
@@ -498,7 +498,7 @@ progres(){
    ['100','100 km','100 km roulés en groupe',st.km>=100],
    ['Taf','Vélotaf','Un vélobus validé',st.mine.some(s=>s.type==='velobus')],
    ['8 h','Lève-tôt','Une sortie avant 9 h',st.mine.some(s=>when(s).getHours()<9)],
-   ['Cap','Capitaine','Une sortie menée',p.cap>=1]];
+   ['Org','Organisateur','Une sortie organisée',p.cap>=1]];
   view.innerHTML=`
   <section class="wallet"><div class="sun"></div>
     <p>Mon niveau</p><div class="big">${L.nom}</div>
@@ -514,7 +514,7 @@ progres(){
   </div>
   <div class="sec"><h2>Mes badges</h2><span class="meta">${B.filter(b=>b[3]).length} / ${B.length}</span></div>
   <div class="badges">${B.map(([ic,t,d,ok])=>`<div class="badge ${ok?'on':'off'}"><span class="m">${ic}</span><b>${t}</b><small>${d}</small></div>`).join('')}</div>
-  <p class="note">Niveau et badges comptent les présences validées au départ avec le code du capitaine. CO₂ : environ 0,2 kg par km remplacé en voiture.</p>
+  <p class="note">Niveau et badges comptent les présences validées avec le code annoncé au départ. CO₂ : environ 0,2 kg par km remplacé en voiture.</p>
   <div class="sec"><h2>Défi entreprise</h2><a href="#pros">Voir le classement</a></div>
   <div class="card">${eq?`Tu roules pour l’équipe <b>${esc(eq)}</b>. Chaque km validé compte pour elle.`:'Ton employeur participe au défi ? Indique ton équipe dans ton profil.'} <a class="link" href="#profil">Mon profil</a></div>`;
 },
@@ -552,8 +552,8 @@ profil(){
   const p=S.prof||{},n=nm(me),pt=myPoints();
   view.innerHTML=`
   <h1>${n?esc(n):'Mon profil'}</h1>
-  <p class="meta" style="margin:6px 0 12px">${p.quartier?esc(p.quartier)+' · ':''}${pt.roul} sortie${pt.roul>1?'s':''} roulée${pt.roul>1?'s':''} · ${pt.cap} en capitaine · ${pt.solde} Rayons</p>
-  ${(()=>{const capOk=p.cap&&p.c1&&p.c2&&p.c3&&p.c4;const L=level(pt.roul);const lv=L.nom+(capOk||pt.cap>0?' · Capitaine':'');const nxt=L.next?[L.next,LEVELS.find(l=>l.nom===L.next).min]:null;return `<a class="card" href="#progres" style="display:block;text-decoration:none;color:inherit;margin-bottom:14px"><b>Niveau : ${lv}</b><p class="meta" style="margin-top:2px">Débutant → À l’aise → Autonome · voir mes badges</p>${nxt&&nxt[1]?`<div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,pt.roul/nxt[1]*100)}%"></i></div><p class="hint" style="margin-top:6px">Encore ${Math.max(0,nxt[1]-pt.roul)} sortie${nxt[1]-pt.roul>1?'s':''} pour passer « ${nxt[0]} ».</p>`:nxt?'<p class="hint" style="margin-top:6px">Prochaine étape : coche « devenir capitaine » et la charte ci-dessous.</p>':'<p class="hint" style="margin-top:6px">Tu roules en autonomie. Prochaine étape : capitaine.</p>'}</a>`})()}
+  <p class="meta" style="margin:6px 0 12px">${p.quartier?esc(p.quartier)+' · ':''}${pt.roul} sortie${pt.roul>1?'s':''} roulée${pt.roul>1?'s':''} · ${pt.cap} organisée${pt.cap>1?'s':''} · ${pt.solde} Rayons</p>
+  ${(()=>{const capOk=p.cap&&p.c1&&p.c2&&p.c3&&p.c4;const L=level(pt.roul);const lv=L.nom+(capOk?' · Capitaine':pt.cap>0?' · Organisateur':'');const nxt=L.next?[L.next,LEVELS.find(l=>l.nom===L.next).min]:null;return `<a class="card" href="#progres" style="display:block;text-decoration:none;color:inherit;margin-bottom:14px"><b>Niveau : ${lv}</b><p class="meta" style="margin-top:2px">Débutant → À l’aise → Autonome · voir mes badges</p>${nxt&&nxt[1]?`<div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,pt.roul/nxt[1]*100)}%"></i></div><p class="hint" style="margin-top:6px">Encore ${Math.max(0,nxt[1]-pt.roul)} sortie${nxt[1]-pt.roul>1?'s':''} pour passer « ${nxt[0]} ».</p>`:nxt?'<p class="hint" style="margin-top:6px">Prochaine étape : coche « devenir capitaine » et la charte ci-dessous.</p>':'<p class="hint" style="margin-top:6px">Tu roules en autonomie. Prochaine étape : capitaine.</p>'}</a>`})()}
   <form id="fProf" class="card">
     <label>Mon prénom<input id="p-pre" maxlength="30" value="${esc(p.prenom||'')}" placeholder="Léa"></label>
     <label>Mon quartier<input id="p-q" maxlength="50" value="${esc(p.quartier||'')}" placeholder="Chartrons, Bastide, Talence…"></label>
@@ -637,7 +637,7 @@ roule(){
   <p class="meta" style="margin:8px 0 16px">Tu as le vélo et les jambes. Il te manque des gens à ton niveau et de nouveaux parcours. On s’en occupe.</p>
   <div class="steps card">
     <div><span><b>Choisis ton allure</b><br><span class="meta">15, 18 km/h ou plus : tu ne roules qu’avec des gens de ton niveau.</span></span></div>
-    <div><span><b>Rejoins une sortie de groupe</b><br><span class="meta">Ou crée la tienne et deviens capitaine.</span></span></div>
+    <div><span><b>Rejoins une sortie de groupe</b><br><span class="meta">Ou crée la tienne : tu en deviens l’organisateur.</span></span></div>
     <div><span><b>Partage tes circuits</b><br><span class="meta">Ton parcours préféré devient une sortie que d’autres peuvent suivre.</span></span></div>
   </div>
   <div class="sec"><h2>Circuits partagés</h2><span class="tag s">Exemple</span></div>
@@ -693,15 +693,15 @@ function sheetSortie(id){
   const s=S.sorties.find(x=>x.id===id);if(!s){closeSheet();return}
   curSortie=id;
   const ins=insOf(id),max=s.max||10,n=ins.length,inn=isIn(id),ps=past(s);
-  const capName=s.by?(s.by===me?'Toi':(nm(s.by)||'Un capitaine')):'Capitaine à confirmer';
+  const capName=s.by?(s.by===me?'Toi':(nm(s.by)||'Un membre')):'2 capitaines formés';
   const faces=ins.map(i=>`<span class="${S.pres.some(p=>p.s===id&&p.u===i.u)?'on':''}" title="${esc(nm(i.u)||'Participant')}">${esc(initials(i.u))}</span>`).join('')+Array.from({length:Math.max(0,max-n)},()=>'<span class="free"></span>').join('');
   const pres=presOf(id),ip=isPres(id),pos=attPos(id),na=attOf(id).length,capt=s.by===me;
   const leaveBtn=`<button class="btn ghost" style="margin-top:10px" data-leave="${esc(id)}">J’ai un empêchement</button>`;
   let act;
   if(ip)act=`<div class="ok">Présence validée · +${GAIN.sortie} Rayons. Bonne sortie !</div>`;
-  else if(inn&&checkOpen(s))act=`<form id="fCheck" data-sid="${esc(id)}"><label>Code annoncé par le capitaine<input id="k-code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" required></label><button class="btn" type="submit">Je suis là · +${GAIN.sortie} Rayons</button><p class="hint" id="k-err" role="alert">${mode==='local'?'En démo, le code est '+esc(codeOf(s))+'.':''}</p></form>${ps?'':leaveBtn}`;
+  else if(inn&&checkOpen(s))act=`<form id="fCheck" data-sid="${esc(id)}"><label>Code annoncé au départ<input id="k-code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" required></label><button class="btn" type="submit">Je suis là · +${GAIN.sortie} Rayons</button><p class="hint" id="k-err" role="alert">${mode==='local'?'En démo, le code est '+esc(codeOf(s))+'.':''}</p></form>${ps?'':leaveBtn}`;
   else if(ps)act=`<button class="btn" disabled>Sortie passée</button>`;
-  else if(inn)act=`<p class="hint" style="text-align:center;margin-bottom:6px">Le jour J, tape le code du capitaine pour valider ta présence. La veille, un rappel s’affiche sur ton accueil.</p>${leaveBtn}`;
+  else if(inn)act=`<p class="hint" style="text-align:center;margin-bottom:6px">Le jour J, tape le code annoncé au départ pour valider ta présence. La veille, un rappel s’affiche sur ton accueil.</p>${leaveBtn}`;
   else if(pos)act=`<div class="ok">Tu es n°${pos} sur la liste d’attente. On t’inscrit dès qu’une place se libère.</div><button class="btn ghost" data-unwait="${esc(id)}">Quitter la liste d’attente</button>`;
   else if(n>=max)act=`<button class="btn dark" data-wait="${esc(id)}">Rejoindre la liste d’attente${na?' · '+na+' avant toi':''}</button>`;
   else act=`<button class="btn" data-join="${esc(id)}">Je m’inscris · +${GAIN.sortie} Rayons</button>`;
@@ -714,7 +714,7 @@ function sheetSortie(id){
       <div><dt>Quand</dt><dd style="margin:0">${esc(fLong.format(when(s)))} à ${esc(hh(s))}</dd></div>
       <div><dt>Départ</dt><dd style="margin:0">${esc(s.lieu)}</dd></div>
       <div><dt>Parcours</dt><dd style="margin:0">${esc(s.km)} km à ${esc(s.vit)} km/h</dd></div>
-      <div><dt>Capitaine</dt><dd style="margin:0">${esc(capName)}</dd></div>
+      <div><dt>${s.by?'Organisateur':'Encadrement'}</dt><dd style="margin:0">${esc(capName)}</dd></div>
       ${s.pret?'<div><dt>Vélo</dt><dd style="margin:0">Prêt possible pour les débutants</dd></div>':''}
     </dl>
     ${s.desc?`<p class="card" style="margin-bottom:14px">${esc(s.desc)}</p>`:''}
@@ -796,7 +796,7 @@ document.addEventListener('submit',async e=>{
   if(f.id==='fCheck'){
     const sid=f.dataset.sid,s=S.sorties.find(x=>x.id===sid);
     if(!s)return;
-    if(v('k-code')!==codeOf(s)){$('#k-err').textContent='Ce n’est pas le bon code. Demande-le au capitaine.';return}
+    if(v('k-code')!==codeOf(s)){$('#k-err').textContent='Ce n’est pas le bon code. Demande-le à l’encadrant du groupe.';return}
     await api.set('presences/'+sid+'__'+me,{s:sid,u:me,at:Date.now()});
     toast('Présence validée : +'+GAIN.sortie+' Rayons !');document.activeElement?.blur?.();sheetSortie(sid);
   }
@@ -809,7 +809,7 @@ document.addEventListener('submit',async e=>{
     if(when(s)<now()){$('#c-err').textContent='Choisis une date et une heure à venir.';return}
     const id=uid();s.id=id;
     try{await api.set('sorties/'+id,s);await api.set('inscriptions/'+id+'__'+me,{s:id,u:me,at:Date.now()})}catch{$('#c-err').textContent='Publication refusée : il faut un accès contributeur à l’appli.';return}
-    toast('Sortie publiée, merci capitaine !');location.hash='sorties';setTimeout(()=>sheetSortie(id),50);
+    toast('Sortie publiée, merci !');location.hash='sorties';setTimeout(()=>sheetSortie(id),50);
   }
   if(f.id==='fProf'){
     const ok=await saveProf({prenom:v('p-pre'),quartier:v('p-q'),niv:+f.querySelector('[name=pniv]:checked').value,eq:v('p-eq'),cap:$('#p-cap').checked,c1:$('#p-c1').checked,c2:$('#p-c2').checked,c3:$('#p-c3').checked,c4:$('#p-c4').checked});
